@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="显然，玩电脑不只是需要点屏幕">
+<title>论文阅读 - Computer-Using Agent</title>
+
+
+<link rel="canonical" href="https://LeoDreamer2004.github.io/p/paper-reading/cua/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.4b1f1f6ca533a4691c44805212e67d1deb57fb9085315e05e24b141e60ef4e15.css"><meta property='og:title' content="论文阅读 - Computer-Using Agent">
+<meta property='og:description' content="显然，玩电脑不只是需要点屏幕">
+<meta property='og:url' content='https://LeoDreamer2004.github.io/p/paper-reading/cua/'>
+<meta property='og:site_name' content='LeoDreamer'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Agent' /><meta property='article:tag' content='GUI' /><meta property='article:tag' content='RL' /><meta property='article:published_time' content='2026-11-30T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-11-30T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="论文阅读 - Computer-Using Agent">
+<meta name="twitter:description" content="显然，玩电脑不只是需要点屏幕">
+    <link rel="shortcut icon" href="/img/avatar.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="150"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">💫</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">LeoDreamer</a></h1>
+            <h2 class="site-description">PKU 不优秀博士生</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/503370537'
+                        
+                        title="Bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/LeoDreamer2004'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>存档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>相关链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+
+    <section class="widget related-materials">
+
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">相关资料</h2>
+
+        <div class="widget--related-materials">
+             <ol>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2601.15876v2" id="related-material-1" name="EvoCUA" target="_blank" rel="noopener noreferrer">
+            EvoCUA: Evolving Computer Use Agents via Learning from Scalable Synthetic Experience
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2607.11185" id="related-material-2" name="SCALECUA" target="_blank" rel="noopener noreferrer">
+            SCALECUA: Scaling Computer Use Agents with Verifiable Task Synthesis and Efficient Online RL
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://github.com/THUDM/SCALE-CUA" id="related-material-3" name="SCALECUA-Code" target="_blank" rel="noopener noreferrer">
+            SCALECUA 官方代码
+        </a>
+    </li>
+    
+</ol>
+        </div>
+    </section>
+
+            
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#evocua">EvoCUA</a>
+      <ol>
+        <li><a href="#从静态数据到交互经验">从静态数据到交互经验</a></li>
+        <li><a href="#形式化">形式化</a></li>
+        <li><a href="#任务合成与-rollout">任务合成与 rollout</a></li>
+        <li><a href="#rft">RFT</a></li>
+        <li><a href="#dpo">DPO</a></li>
+        <li><a href="#实验结果">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#scalecua">SCALECUA</a>
+      <ol>
+        <li><a href="#verigen-生成任务与判分条件">VeriGen: 生成任务与判分条件</a></li>
+        <li><a href="#frontier-sampling-rollout-采样">Frontier Sampling: rollout 采样</a></li>
+        <li><a href="#visual-context-segmentation-在整条和单步之间分段">Visual Context Segmentation: 在整条和单步之间分段</a></li>
+        <li><a href="#token-id-stream-与-loss-mask">Token-ID stream 与 loss mask</a></li>
+        <li><a href="#在线-rl-的组合">在线 RL 的组合</a></li>
+        <li><a href="#实验-主结果与迁移要分开">实验: 主结果与迁移要分开</a></li>
+        <li><a href="#消融与训练效率">消融与训练效率</a></li>
+        <li><a href="#验证器质量与污染检查">验证器质量与污染检查</a></li>
+        <li><a href="#与-evocua-的联系">与 EvoCUA 的联系</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/%E8%AE%BA%E6%96%87/" style="background-color: #aa2b2c; color: #fff;">
+                论文
+            </a>
+        
+            
+            
+            
+            <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/" style="background-color: #2a9d8f; color: #fff;">
+                计算机
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/paper-reading/cua/">论文阅读 - Computer-Using Agent</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            显然，玩电脑不只是需要点屏幕
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-11-30T00:00:00Z'>2026年11月30日星期一</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 9 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#evocua">EvoCUA</a>
+      <ol>
+        <li><a href="#从静态数据到交互经验">从静态数据到交互经验</a></li>
+        <li><a href="#形式化">形式化</a></li>
+        <li><a href="#任务合成与-rollout">任务合成与 rollout</a></li>
+        <li><a href="#rft">RFT</a></li>
+        <li><a href="#dpo">DPO</a></li>
+        <li><a href="#实验结果">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#scalecua">SCALECUA</a>
+      <ol>
+        <li><a href="#verigen-生成任务与判分条件">VeriGen: 生成任务与判分条件</a></li>
+        <li><a href="#frontier-sampling-rollout-采样">Frontier Sampling: rollout 采样</a></li>
+        <li><a href="#visual-context-segmentation-在整条和单步之间分段">Visual Context Segmentation: 在整条和单步之间分段</a></li>
+        <li><a href="#token-id-stream-与-loss-mask">Token-ID stream 与 loss mask</a></li>
+        <li><a href="#在线-rl-的组合">在线 RL 的组合</a></li>
+        <li><a href="#实验-主结果与迁移要分开">实验: 主结果与迁移要分开</a></li>
+        <li><a href="#消融与训练效率">消融与训练效率</a></li>
+        <li><a href="#验证器质量与污染检查">验证器质量与污染检查</a></li>
+        <li><a href="#与-evocua-的联系">与 EvoCUA 的联系</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>CUA (Computer-Using Agent) 指通过计算机界面执行用户任务的智能体.</p>
+<h2 id="evocua">EvoCUA
+</h2><p><a class="link cite-EvoCUA">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 是美团与复旦等团队提出的原生计算机使用智能体. 核心是将<strong>任务与验证器合成、大规模环境执行、成功经验学习和失败步骤纠正</strong>连接成迭代流程.</p>
+<h3 id="从静态数据到交互经验">从静态数据到交互经验
+</h3><p>静态模仿数据告诉模型“别人当时怎样做”, 但很难覆盖自己执行时遇到的错误状态、界面变化和长程依赖. EvoCUA 希望让当前策略实际尝试任务, 用环境结果筛选经验, 再用更新后的策略重新采集.</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>环节</th>
+					<th>问题</th>
+					<th>EvoCUA 的设计</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>任务生成</td>
+					<td>文本上合理的任务未必可执行, 成功标准可能含糊</td>
+					<td>同时生成任务、资源、标准结果与可执行验证器</td>
+			</tr>
+			<tr>
+					<td>经验采集</td>
+					<td>桌面环境慢、异构、易受输入与渲染故障影响</td>
+					<td>异步调度、隔离沙箱和经过校准的系统镜像</td>
+			</tr>
+			<tr>
+					<td>策略更新</td>
+					<td>成功轨迹有冗余, 失败轨迹有大量无效行为</td>
+					<td>成功轨迹去噪后 RFT, 失败轨迹定位关键分叉后 DPO</td>
+			</tr>
+	</tbody>
+</table></div>
+<h3 id="形式化">形式化
+</h3><p>完整系统状态 $s_t$ 包括应用、文件、配置等, 智能体只能通过截图 $o_t=\mathrm{Render}(s_t)$ 观察它. 同一张截图可能对应不同的隐藏状态, 例如文档是否已保存, 因而论文将任务建模为部分可观测决策过程.</p>
+<p>给定用户指令 $g$、历史 $h_t$ 和当前截图, 策略先生成推理文本 $z_t$, 再生成动作 $a_t$:</p>
+$$
+\pi_\theta(z_t,a_t\mid h_t,o_t)
+=\pi_\theta(z_t\mid h_t,o_t)
+\pi_\theta(a_t\mid h_t,o_t,z_t).
+$$<p>动作包括鼠标、键盘以及 <code>wait</code>、<code>terminate</code> 等控制操作. 环境只根据实际动作转移, 推理文本则作为策略的内部决策上下文. 实现保留最近五步的完整多模态信息, 更早历史压缩为文本语义动作.</p>
+<p>每个合成任务配有可执行验证器 $V_g$, 在终止状态给出稀疏奖励:</p>
+$$
+\mathcal R_{\mathrm{syn}}(s_T;g)
+=\mathbf 1\{V_g(s_T)=\mathrm{True}\}.
+$$<p>论文将整体目标写为</p>
+$$
+J(\theta)=\mathbb E_{(g,V_g)\sim\mathcal T_{\mathrm{syn}}(\cdot\mid\pi_{\mathrm{old}})}
+\mathbb E_{\tau\sim\pi_\theta(\cdot\mid g)}
+[\mathcal R_{\mathrm{syn}}(s_T;g)].
+$$<p>外层是根据旧策略能力调整的任务分布, 内层是在任务上的执行成功率.</p>
+<h3 id="任务合成与-rollout">任务合成与 rollout
+</h3><p>合成引擎分为三个阶段.</p>
+<ol>
+<li><strong>构建结构化任务空间.</strong> 将应用任务分解为可组合的原子能力, 例如电子表格中的公式操作、排序与图表生成, 再结合用户角色与资源形成场景. 资源同时包含可参数化生成的文档、表格, 以及来自公开网络的图片、音频和复杂文件.</li>
+<li><strong>双流生成任务与验证逻辑.</strong> 一个 VLM task architect 根据场景生成指令 $g$, 同时生成标准结果 GT 和验证代码 $V_g$. 生成的代码立即在沙箱中运行, 将输出文件、语法错误、API 不匹配等反馈交还模型, 多轮修复后形成标准任务配置.</li>
+<li><strong>检查任务质量与数据泄漏.</strong> 参考智能体执行任务, 配置或执行异常退回修复; 对能够完成 rollout 的任务, 比较奖励模型与程序 evaluator 的通过率, 按任务领域人工抽查差异较大的部分.</li>
+</ol>
+<p>系统把环境定义与运行实例分开: tool 封装版本化镜像和交互 API. 计算机环境采用 Docker 内运行 QEMU-KVM 虚拟机的结构, 以容器接入调度、以虚拟机提供系统隔离. 作者报告这支持十万以上并发沙箱的容量.</p>
+<p><img alt="可扩展 rollout 架构" class="gallery-image" data-flex-basis="440px" data-flex-grow="183" height="1536" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2601.15876v2/figs/evocua_infra.png" srcset="/evocua_infra_1499772341365788472_hu_9856ee780577d106.png 800w, /evocua_infra_1499772341365788472_hu_e567ef1647626df8.png 1600w, /evocua_infra_1499772341365788472_hu_60844c2e43c8fd60.png 2400w, https://arxiv.org/html/2601.15876v2/figs/evocua_infra.png 2816w" width="2816"></p>
+<h3 id="rft">RFT
+</h3><p>Rejection Sampling Fine-Tuning (RFT) 的主体是反复尝试任务, 保留高质量成功轨迹做监督微调.</p>
+<p>采样预算不是所有任务统一分配. 论文定义预算序列 $\mathcal K=\{k_1,\ldots,k_n\}$ 与递减阈值 $\{\tau_1,\ldots,\tau_n\}$:</p>
+$$
+i^*=\min\{i:\mathrm{SR}(k_i)\geq\tau_i\},\qquad K^*=k_{i^*}.
+$$<p>直观上, 已经稳定做对的任务尽早停止增加 rollout, 把计算留给时而成功、时而失败的能力边界任务.</p>
+<h3 id="dpo">DPO
+</h3><p>成功轨迹与失败轨迹通常走到不同界面. 若直接将整条成功路径作为 chosen、整条失败路径作为 rejected, 模型可能被迫比较不同状态下不可替换的动作. EvoCUA 因此借鉴步骤级偏好优化 <a class="link ref-Step-DPO"></a>, 寻找状态仍功能等价、动作却开始走错的关键分叉点 $t^*$.</p>
+<p><img alt="动作纠正与错误后的反思恢复, 原论文 Figure 5" class="gallery-image" data-flex-basis="440px" data-flex-grow="183" height="1536" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2601.15876v2/figs/evocua_dpo.png" srcset="/evocua_dpo_11952235557699850188_hu_b522b6307032580d.png 800w, /evocua_dpo_11952235557699850188_hu_77bf321a2f254654.png 1600w, /evocua_dpo_11952235557699850188_hu_e6398d8097dd2fd2.png 2400w, https://arxiv.org/html/2601.15876v2/figs/evocua_dpo.png 2816w" width="2816"></p>
+<p>两类偏好分别解决不同问题:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>条件状态</th>
+					<th>chosen</th>
+					<th>rejected</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>动作纠正</td>
+					<td>出错前的 $t^*$</td>
+					<td>正确推理与动作</td>
+					<td>导致偏离的动作及其推理</td>
+			</tr>
+			<tr>
+					<td>反思恢复</td>
+					<td>出错后的 $t^*+1$</td>
+					<td>识别异常, 形成恢复计划</td>
+					<td>无视异常继续执行</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>令上下文 $c=(h_t,o_t)$, chosen/rejected 的推理-动作输出分别为 $y_w,y_l$, 定义相对参考策略的对数概率增量:</p>
+$$
+\Delta_\theta(y;c)=\log\frac{\pi_\theta(y\mid c)}{\pi_{\mathrm{ref}}(y\mid c)}.
+$$<p>原文式 (2) 可写为</p>
+$$
+\mathcal L_{\mathrm{DPO}}=-\mathbb E\log\sigma\left(
+\beta[\Delta_\theta(y_w;c)-\Delta_\theta(y_l;c)]\right).
+$$<h3 id="实验结果">实验结果
+</h3><p>主表评估 OSWorld-Verified <a class="link ref-OSWorld"></a> 的 Pass@1.</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>模型</th>
+					<th style="text-align: right">最大步数</th>
+					<th style="text-align: right">成功率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Qwen3-VL-8B-Thinking</td>
+					<td style="text-align: right">100</td>
+					<td style="text-align: right">30.6%</td>
+			</tr>
+			<tr>
+					<td>Qwen3-VL-32B-Thinking</td>
+					<td style="text-align: right">100</td>
+					<td style="text-align: right">41.0%</td>
+			</tr>
+			<tr>
+					<td>OpenCUA-72B <a class="link ref-OpenCUA"></a></td>
+					<td style="text-align: right">100</td>
+					<td style="text-align: right">45.0%</td>
+			</tr>
+			<tr>
+					<td>UI-TARS-2-2509</td>
+					<td style="text-align: right">100</td>
+					<td style="text-align: right">53.1%</td>
+			</tr>
+			<tr>
+					<td>Claude-4.5-Sonnet</td>
+					<td style="text-align: right">50</td>
+					<td style="text-align: right">58.1%</td>
+			</tr>
+			<tr>
+					<td>EvoCUA-8B</td>
+					<td style="text-align: right">50</td>
+					<td style="text-align: right">46.1%</td>
+			</tr>
+			<tr>
+					<td>EvoCUA-32B</td>
+					<td style="text-align: right">50</td>
+					<td style="text-align: right">56.7%</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>可以看到在开源模型达到 SOTA.</p>
+<h2 id="scalecua">SCALECUA
+</h2><p><a class="link cite-SCALECUA">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 是清华与 Z.AI 团队提出的在线 RL 框架, 围绕<strong>可验证任务上的在线 GRPO</strong>展开. 三个模块分别解决任务、采样和训练吞吐问题:</p>
+<h3 id="verigen-生成任务与判分条件">VeriGen: 生成任务与判分条件
+</h3><p>一个可训练任务不只是自然语言指令, 还包括环境初始化、资源、目标状态及可执行判分逻辑. 验证器通过文件、浏览器状态或 Python 检查判断结果, 避免在每次 RL rollout 后都依赖人工或 VLM 自由评分.</p>
+<p>共享的 Docker interaction probe 对外提供截图、accessibility tree 与动作接口, 让 100 多个生成 worker 对接 100 多个环境, 而不必让每个 worker 直接进入容器.</p>
+<p>框架先在初始合成任务池上训练, 再收集模型轨迹与逐任务通过率, 用 trajectory-guided synthesis 精炼任务池, 最后在新任务池上进行在线 RL:</p>
+<ul>
+<li>对于失败任务, VeriGen 检查动作和环境反馈, 找到较早的偏离点, 将原任务拆成更容易的子目标.</li>
+<li>对于成功任务, 则在同一应用内聚类语义相近的任务, 把目标和验证条件串接成更难的多目标任务, 让已掌握的技能成为下一轮任务的组成部分.</li>
+</ul>
+<h3 id="frontier-sampling-rollout-采样">Frontier Sampling: rollout 采样
+</h3><p>GRPO <a class="link ref-GRPO"></a> 对同一任务采样多条轨迹, 根据组内奖励差异构造优势. 对二元结果奖励而言, 若八次全部成功或全部失败, 组内就没有结果差异可学. 均匀抽样因此可能把大量环境交互耗在过易或过难的任务上.</p>
+<p>采样器为每个任务维护成功率的指数移动平均:</p>
+$$
+\hat p_i\leftarrow(1-\alpha)\hat p_i+
+\alpha\frac1n\sum_{j=1}^n\mathbf1[r_{i,j}=1].
+$$<p>再根据与目标成功率 $\mu$ 的距离分配高斯权重:</p>
+$$
+w_i=\exp\left[-\frac{(\hat p_i-\mu)^2}{2\sigma^2}\right].
+$$<p>$\mu=0.5$ 表示优先关注“有时能做对”的任务; $\sigma$ 控制能力边界带宽, 越小越集中. EMA 避免一次偶然失败就大幅改变抽样优先级.</p>
+<h3 id="visual-context-segmentation-在整条和单步之间分段">Visual Context Segmentation: 在整条和单步之间分段
+</h3><p>多轮 GUI 训练有两种直接做法. 保留整条轨迹的所有截图, 样本少但视觉 token 很多; 每个交互步骤独立训练, 上下文较短但重复历史且样本数膨胀. SCALECUA 在视觉上下文被裁剪时建立新的训练段.</p>
+<p>设 batch 含 $n$ 条轨迹, 平均每条 $T$ 轮, $K$ 为视觉窗口参数:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>打包方式</th>
+					<th>训练样本数</th>
+					<th>主要压力</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>整条轨迹</td>
+					<td>$O(n)$</td>
+					<td>累积截图导致 rollout 和长序列训练昂贵</td>
+			</tr>
+			<tr>
+					<td>每步一个样本</td>
+					<td>$O(nT)$</td>
+					<td>大量样本与重复上下文增加更新成本</td>
+			</tr>
+			<tr>
+					<td>视觉分段</td>
+					<td>通常 $O(nT/K)$</td>
+					<td>在视觉 token 和样本数量之间取舍</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>最后一个复杂度使用了裁剪步长 $\Delta\approx K$ 的设置; 更一般地, 分段频率由 $\Delta$ 控制. 初始段和短轨迹还存在常数项, 不能将 $T/K<1$ 理解为不足一个训练样本.</p>
+<p><img alt="视觉上下文分段与可训练 token 掩码, 原论文 Figure 3" class="gallery-image" data-flex-basis="626px" data-flex-grow="260" height="345" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/p/paper-reading/cua/scalecua-visual-segmentation.png" srcset="/p/paper-reading/cua/scalecua-visual-segmentation_hu_679ab0c7102952d4.png 800w, /p/paper-reading/cua/scalecua-visual-segmentation.png 900w" width="900"></p>
+<h3 id="token-id-stream-与-loss-mask">Token-ID stream 与 loss mask
+</h3><p>一次 rollout 同时维护两种记录: 可编辑的对话历史 $H$, 以及增量累积的 <code>(ids, mask, logp)</code> token 流. 其中 <code>logp</code> 是采样时策略对生成 token 的对数概率, 用于之后的策略概率比计算.</p>
+<div class="math-block math-algo">
+    <p class="math-title">算法<span class="math-subtitle">视觉分段, 对应正文 Algorithm 1 与附录 Algorithm 2</span></p>
+<ol>
+<li>初始指令和上下文 tokenize, loss mask 设为 0.</li>
+<li>策略生成当前回答与动作, 直接追加生成 token 及其 rollout log-probability, mask 设为 1.</li>
+<li>执行动作, 获取带截图的观察, 更新截图计数.</li>
+<li>未达到裁剪条件时, 追加观察对应的 token 差分, mask 设为 0.</li>
+<li>若截图计数超过 $K+\Delta$, 保存当前训练段, 删除历史中最旧的 $\Delta$ 张图片, 保留文本历史; 重新 tokenize 剩余历史, 全部 mask 重置为 0, 开始新段.</li>
+<li>轨迹结束时保存最后一段. 同一次 rollout 的所有段共享该轨迹的奖励与组相对优势.</li>
+</ol>
+</div>
+<p>原文正文描述与伪代码对阈值的“达到/超过”有一轮边界差异; 以上遵循伪代码的 $n_{\mathrm{img}}>K+\Delta$. 因而 $K=5$ 不是任何时刻最多只能看到五张截图, 而是配合缓冲区和批量删除的窗口参数.</p>
+<p>最关键的是<strong>旧回答在新段中只作为上下文, 不再重复计算 loss</strong>. 例如某条回答已在第一段得到训练, 第二段保留它的文字来维持连贯性, 但将其 mask 置零; 只有后来新生成的回答参与第二段更新.</p>
+<p>增量保留原始生成 token, 也避免整段重新 tokenize 后 BPE 边界变化, 导致训练 token 与 rollout log-probability 错位. 剪裁后可以重新 tokenize 旧上下文, 因为这些 token 已不承担本段的策略损失. <code>logp=0</code> 在此是被 mask 掉的占位, 不是断言旧 token 的概率为 1.</p>
+<p>分段没有赋予每一步独立的正确性标签: <strong>所有段仍共享最终轨迹奖励</strong>, 它主要解决输入条件、重复训练和吞吐问题, 不等于已经完成细粒度信用分配.</p>
+<h3 id="在线-rl-的组合">在线 RL 的组合
+</h3><p>训练框架基于 AgentRL <a class="link ref-AgentRL"></a>, rollout 使用 vLLM, 参数训练使用 Megatron-LM. 基础优化是 GRPO, 加入 DAPO <a class="link ref-DAPO"></a> 风格的非对称裁剪和参考策略 KL 正则.</p>
+<p>令任务 $i$ 的第 $j$ 条轨迹优势为 $\hat A_{i,j}$, 其分段集合为 $\mathcal S_{i,j}$, token 概率比为</p>
+$$
+\rho_t(\theta)=\frac{\pi_\theta(a_t\mid x_{<t})}
+{\pi_{\mathrm{rollout}}(a_t\mid x_{<t})}.
+$$<p>对每个可训练 token, 使用裁剪项</p>
+$$
+\ell_t=\min\left[
+\rho_t\hat A_{i,j},
+\operatorname{clip}(\rho_t,1-\epsilon_l,1+\epsilon_h)\hat A_{i,j}
+\right].
+$$<p>整体最小化各段中 mask 为 1 的 $-\ell_t$ 之和并加 KL 惩罚. 参数取 $\epsilon_l=0.2,\epsilon_h=0.28$, KL 系数 $10^{-4}$. 视觉塔冻结, 只更新语言模型; 学习率 $3\times10^{-6}$, 每任务 8 条 rollout, 温度 0.8, 最多 50 轮交互, 超时未结束额外惩罚为 $-0.2$.</p>
+<p>主要 OSWorld 配置为 64 张 H800、32 个任务一批、600 个并发环境, $K=5,\Delta=5$. ScienceBoard <a class="link ref-ScienceBoard"></a> 的生产配置则为 16 个任务一批、300 个并发环境、$K=8$. 这些是训练资源, 不能将峰值并发数直接当作单个任务的推理预算.</p>
+<h3 id="实验-主结果与迁移要分开">实验: 主结果与迁移要分开
+</h3><p>Table 2 与 Table 4 是分别针对对应基准训练后的结果, 均报告四轮独立评估的均值与标准差:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>模型</th>
+					<th style="text-align: right">OSWorld</th>
+					<th style="text-align: right">ScienceBoard</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>SCALECUA-GLM-4.6V-Flash</td>
+					<td style="text-align: right">$66.5\pm0.5$</td>
+					<td style="text-align: right">$49.4\pm2.8$</td>
+			</tr>
+			<tr>
+					<td>SCALECUA-Qwen3-VL-8B</td>
+					<td style="text-align: right">$67.7\pm1.2$</td>
+					<td style="text-align: right">$51.9\pm1.5$</td>
+			</tr>
+			<tr>
+					<td>SCALECUA-Qwen3.5-9B</td>
+					<td style="text-align: right">$68.7\pm0.7$</td>
+					<td style="text-align: right">$54.0\pm0.5$</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>单位均为百分比. OSWorld 上, 9B 模型在 50 步预算下超过论文列出的 EvoCUA-32B 的 56.7%、ComputerRL-9B <a class="link ref-ComputerRL"></a> 的 48.0%, 以及 100 步的 Kimi K2.5 的 63.3%. 但不同基线的 harness、观察接口和步数不完全相同, 不能直接视为严格控制其他因素后的纯训练算法优势.</p>
+<p>论文后补 Table 3 还列出 SCALECUA-GLM-5.3-Flash 的 78.47%, 但该表使用统一框架的 OSWorld-v1 361 任务子集, 排除了八个 Google Drive 任务. 它不能与前面的 68.7% 直接相减, 作为同一模型或同一评估集上的提升.</p>
+<p>真正的 OOD 实验使用只做过 OSWorld RL 的 checkpoint, 不在目标基准上训练. Qwen3.5-9B 的结果为:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>迁移目标</th>
+					<th style="text-align: right">Base</th>
+					<th style="text-align: right">OSWorld RL 后</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ScienceBoard</td>
+					<td style="text-align: right">6.8</td>
+					<td style="text-align: right">10.1</td>
+			</tr>
+			<tr>
+					<td>OpenApps</td>
+					<td style="text-align: right">51.8</td>
+					<td style="text-align: right">59.8</td>
+			</tr>
+			<tr>
+					<td>OfficeWorld</td>
+					<td style="text-align: right">6.1</td>
+					<td style="text-align: right">25.6</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>因此 <strong>ScienceBoard 54.0% 不是 OSWorld 训练后的零样本迁移结果</strong>. 迁移也并非始终正向: Qwen3-VL-8B 在 OpenApps 从 67.0% 降至 58.9%.</p>
+<h3 id="消融与训练效率">消融与训练效率
+</h3><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>OSWorld 配置</th>
+					<th style="text-align: right">成功率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>完整 SCALECUA</td>
+					<td style="text-align: right">68.7%</td>
+			</tr>
+			<tr>
+					<td>无 VeriGen, 基础模型起点</td>
+					<td style="text-align: right">43.9%</td>
+			</tr>
+			<tr>
+					<td>无 Frontier Sampling</td>
+					<td style="text-align: right">63.7%</td>
+			</tr>
+			<tr>
+					<td>无 Visual Context Segmentation</td>
+					<td style="text-align: right">62.2%</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>基础模型官方报告值为 41.8%, 作者在其框架下测得起点为 43.9%, 两者应分开. “无 VeriGen”行直接是基础模型, 也不能将 24.8 个百分点全部理解为在同样 RL 预算下仅替换任务生成器的独立效果.</p>
+<p>任务来源消融中, 单 proposer 加基础过滤为 55.4%, 多角色验证修复为 64.6%, 再加入轨迹引导为 68.7%. 附录明确指出这些任务池并未匹配任务数量, 所以它同时反映质量、覆盖与规模变化.</p>
+<p>速度实验在同一对照设置下, 逐步拆分的每训练步总时间为 750 秒, 分段后为 265 秒:</p>
+$$
+\mathrm{Speedup}=\frac{750}{265}\approx2.83.
+$$<p>Actor update 从 485 秒降至 154 秒, reference 阶段从 241 秒降至 88 秒. 这是该训练配置的时间收益, 不是 GUI 任务推理速度提高 2.83 倍, 也不是达到任意目标成功率所需总时间必然缩短同样倍数.</p>
+<p>窗口扫描总体呈现中等 $K$ 更合适, 但附录 Table 18 会随 $K$ 调整 rollout/training 资源比例, 各机器规模的最佳点也不完全相同. 因而 $K=5$ 或 8 是工程上的折中设置, 不是普遍最优常数.</p>
+<h3 id="验证器质量与污染检查">验证器质量与污染检查
+</h3><p>完整生成流水线的 verifier 可执行率为 94.5%. 与之不同, 在 160 条轨迹的人工审计中, verifier 与专家判断的一致率只有 82.5%, 包含 10 个 false positive 与 18 个 false negative; verifier 判成功时的 precision 为 90.8%.</p>
+<p>前一个数字回答“程序能否运行”, 后两个回答“是否判得对”. 这与 OSReward 的问题相呼应: 将 VLM 裁判替换成代码, 可以得到更便宜、可重复的奖励, 却不会自动消除错误奖励.</p>
+<p>污染审计覆盖 1,874 条轨迹引导任务, 没有发现精确指令重复, 但更细的语义检查仍发现少量目标变体与任务改写. 作者将结论限定为存在有限的 benchmark 模式重叠, 没有声称整个发布池零污染, 也没有给出去除全部重叠后重新训练的结果.</p>
+<p>此外, Figure 6 中虚线是外推而非实测. 训练 scaling 图把两条曲线都按 SCALECUA 的平均步时换算成统一 GPU-hours, 不是直接测量 GRPO 的实际 GPU 消耗. 可以据此观察共同归一化口径下的趋势, 不能把横轴误读为完全匹配实际计算成本的证明.</p>
+<h3 id="与-evocua-的联系">与 EvoCUA 的联系
+</h3><p>两篇都强调任务必须可验证, 但优化经验的方式不同. EvoCUA 主要将成功轨迹变成 RFT 数据, 将失败分叉变成 DPO 偏好对; SCALECUA 则根据逐任务成功率主动分配在线 rollout, 用分段降低多轮 GRPO 的训练开销.</p>
+<p>更重要的是, 它把“训练样本”与“完整执行轨迹”分开: 一条轨迹可以拆成多个段, 但每个生成 token 只训练一次, 仍使用其真实的 rollout 条件与轨迹奖励. 数据合成、课程采样和上下文打包分别作用于不同层面, 三者组合才构成这篇的扩展方案.</p>
+
+
+    
+<div class="article-references">
+    <h4>参考文献</h4>
+    <ul class="reference-list">
+        
+        <li>
+            <span id="reference-1" name="OpenCUA" data-author="Wang et al., 2025">
+                Wang, X., Wang, B., Lu, D., Yang, J., Xie, T., Wang, J., Deng, J., Guo, X., Xu, Y., Wu, C. H., et al. OpenCUA: Open Foundations for Computer-Use Agents. Advances in Neural Information Processing Systems, 2025.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-2" name="OSWorld" data-author="Xie et al., 2024">
+                Xie, T., Zhang, D., Chen, J., Li, X., Zhao, S., Cao, R., Hua, T. J., Cheng, Z., Shin, D., Lei, F., et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. Advances in Neural Information Processing Systems, 2024.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-3" name="Step-DPO" data-author="Lai et al., 2024">
+                Lai, X., Tian, Z., Chen, Y., Yang, S., Peng, X., and Jia, J. Step-DPO: Step-Wise Preference Optimization for Long-Chain Reasoning of LLMs. arXiv:2406.18629, 2024.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-4" name="GRPO" data-author="Shao et al., 2024">
+                Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-5" name="DAPO" data-author="Yu et al., 2025">
+                Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai, W., Fan, T., Liu, G., Liu, L., et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-6" name="AgentRL" data-author="Zhang et al., 2025">
+                Zhang, H., Liu, X., Lv, B., Sun, X., Jing, B., Iong, I. L., Hou, Z., Qi, Z., Lai, H., Xu, Y., et al. AgentRL: Scaling Agentic Reinforcement Learning with a Multi-Turn, Multi-Task Framework. arXiv:2510.04206, 2025.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-7" name="ScienceBoard" data-author="Sun et al., 2025">
+                Sun, Q., Liu, Z., Ma, C., Ding, Z., Xu, F., Yin, Z., Zhao, H., Wu, Z., Cheng, K., Liu, Z., et al. ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows. arXiv:2505.19897, 2025.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-8" name="ComputerRL" data-author="Lai et al., 2025">
+                Lai, H., Liu, X., Zhao, Y., Xu, H., Zhang, H., Jing, B., Ren, Y., Yao, S., Dong, Y., and Tang, J. ComputerRL: Scaling End-to-End Online Reinforcement Learning for Computer Use Agents. arXiv:2508.14040, 2025.
+            </span>
+        </li>
+        
+    </ul>
+</div>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/agent/">Agent</a>
+        
+            <a href="/tags/gui/">GUI</a>
+        
+            <a href="/tags/rl/">RL</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>本文遵循 CC BY-NC-SA 4.0 协议</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/recursive-self-improvement/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 递归自我改进" height="150" loading="lazy" src="/p/paper-reading/recursive-self-improvement/cover_hu_236adb064cc6f1a.png" srcset="/p/paper-reading/recursive-self-improvement/cover_hu_236adb064cc6f1a.png 1x, /p/paper-reading/recursive-self-improvement/cover_hu_d17d85c03ff42734.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #cda88d80 0%, #2e231fC0 100%);">
+            <h2 class="article-title">论文阅读 - 递归自我改进</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/asynchronous-inference/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 异步推理" height="150" loading="lazy" src="/p/paper-reading/asynchronous-inference/cover_hu_5ca67a6db97374dc.png" srcset="/p/paper-reading/asynchronous-inference/cover_hu_5ca67a6db97374dc.png 1x, /p/paper-reading/asynchronous-inference/cover_hu_5d275a99b209ab24.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #45a7c480 0%, #122134C0 100%);">
+            <h2 class="article-title">论文阅读 - 异步推理</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/agent-tool-use/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 智能体工具调用" height="150" loading="lazy" src="/p/paper-reading/agent-tool-use/cover_hu_fbdb7460171382a4.png" srcset="/p/paper-reading/agent-tool-use/cover_hu_fbdb7460171382a4.png 1x, /p/paper-reading/agent-tool-use/cover_hu_c020b86732f1c6be.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #d12e2480 0%, #0e141cC0 100%);">
+            <h2 class="article-title">论文阅读 - 智能体工具调用</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/gui-agents/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - GUI 智能体" height="150" loading="lazy" src="/p/paper-reading/gui-agents/cover_hu_f815951a94f9f94a.png" srcset="/p/paper-reading/gui-agents/cover_hu_f815951a94f9f94a.png 1x, /p/paper-reading/gui-agents/cover_hu_f0655a96fc023088.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #a8b0ca80 0%, #28282aC0 100%);">
+            <h2 class="article-title">论文阅读 - GUI 智能体</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/paper-reading/agentic-rl-overview/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">论文阅读 - 智能体强化学习总览</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2025 - 
+        
+        2026 LeoDreamer
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.043d659a2679f7cfce18735147f0d7319c2b048d39d76c3116d56fb22b880be9.js" defer></script>
+
+
+    </body>
+</html>
