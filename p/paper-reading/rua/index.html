@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="从会思考到会动手">
+<title>论文阅读 - Robot-Use Agent</title>
+
+
+<link rel="canonical" href="https://LeoDreamer2004.github.io/p/paper-reading/rua/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css"><meta property='og:title' content="论文阅读 - Robot-Use Agent">
+<meta property='og:description' content="从会思考到会动手">
+<meta property='og:url' content='https://LeoDreamer2004.github.io/p/paper-reading/rua/'>
+<meta property='og:site_name' content='LeoDreamer'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Agent' /><meta property='article:tag' content='Robotics' /><meta property='article:tag' content='RL' /><meta property='article:published_time' content='2026-12-07T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-07T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="论文阅读 - Robot-Use Agent">
+<meta name="twitter:description" content="从会思考到会动手">
+    <link rel="shortcut icon" href="/img/avatar.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="150"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">💫</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">LeoDreamer</a></h1>
+            <h2 class="site-description">PKU 不优秀博士生</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/503370537'
+                        
+                        title="Bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/LeoDreamer2004'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>存档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>相关链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+
+    <section class="widget related-materials">
+
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">相关资料</h2>
+
+        <div class="widget--related-materials">
+             <ol>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2611.18562v2" id="related-material-1" name="PEAR" target="_blank" rel="noopener noreferrer">
+            PEAR: Training Reasoning Models in Simulation to Natively Use Real Robots
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2611.34778" id="related-material-2" name="X-Harness" target="_blank" rel="noopener noreferrer">
+            Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2612.06021v1" id="related-material-3" name="Fast-RUA" target="_blank" rel="noopener noreferrer">
+            Fast-RUA: Post-Training a Real-Time Robot-Use Agent
+        </a>
+    </li>
+    
+</ol>
+        </div>
+    </section>
+
+            
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#pear">PEAR</a>
+      <ol>
+        <li><a href="#统一接口">统一接口</a></li>
+        <li><a href="#从稀疏成功信号启动学习">从稀疏成功信号启动学习</a></li>
+        <li><a href="#异步更新与长上下文训练">异步更新与长上下文训练</a></li>
+        <li><a href="#学到了什么">学到了什么</a></li>
+      </ol>
+    </li>
+    <li><a href="#fast-rua">Fast-RUA</a>
+      <ol>
+        <li><a href="#3d-工具">3D 工具</a></li>
+        <li><a href="#sft">SFT</a></li>
+        <li><a href="#online-rl">Online RL</a></li>
+        <li><a href="#token-长度限制">token 长度限制</a></li>
+        <li><a href="#实验与效率">实验与效率</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/%E8%AE%BA%E6%96%87/" style="background-color: #aa2b2c; color: #fff;">
+                论文
+            </a>
+        
+            
+            
+            
+            <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/" style="background-color: #2a9d8f; color: #fff;">
+                计算机
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/paper-reading/rua/">论文阅读 - Robot-Use Agent</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            从会思考到会动手
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-07T00:00:00Z'>2026年12月7日星期一</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 5 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#pear">PEAR</a>
+      <ol>
+        <li><a href="#统一接口">统一接口</a></li>
+        <li><a href="#从稀疏成功信号启动学习">从稀疏成功信号启动学习</a></li>
+        <li><a href="#异步更新与长上下文训练">异步更新与长上下文训练</a></li>
+        <li><a href="#学到了什么">学到了什么</a></li>
+      </ol>
+    </li>
+    <li><a href="#fast-rua">Fast-RUA</a>
+      <ol>
+        <li><a href="#3d-工具">3D 工具</a></li>
+        <li><a href="#sft">SFT</a></li>
+        <li><a href="#online-rl">Online RL</a></li>
+        <li><a href="#token-长度限制">token 长度限制</a></li>
+        <li><a href="#实验与效率">实验与效率</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>RUA (Robot-Use Agent) 将机器人视为基础模型可以使用的执行接口: 模型观察环境、理解任务, 再通过位姿指令、工具调用或控制代码让机器人行动. RUA 与 <a class="link" href="/post/paper-reading/cua/" >CUA</a> 其实有很多相似之处, 只不过交互对象从计算机界面变成了物理世界.</p>
+<h2 id="pear">PEAR
+</h2><p><a class="link cite-PEAR">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 像训练计算机使用能力一样, 只依靠仿真中的强化学习, 让开放权重推理模型学会操作真实机器人.</p>
+<p>PEAR 是 Post-training Engine for Agentic Robotics, 即训练基础设施; RURL (Robot-Use Reinforcement Learning) 是其采用的机器人使用强化学习路线.</p>
+<h3 id="统一接口">统一接口
+</h3><p>论文将机器人操作写成多轮交互:</p>
+$$
+h_t=(p,o_1,y_1,\ldots,o_t),\qquad
+y_t\sim\pi_\theta(\cdot\mid h_t).
+$$<p>$p$ 包含任务、机器人部件、坐标系和相机描述; $o_t$ 是相机图像与机械臂状态; $y_t$ 同时包含推理文本和动作 JSON. 历史轮次保留在上下文中, 让模型根据此前动作及其结果继续决策.</p>
+<p><img alt="一轮交互" class="gallery-image" data-flex-basis="699px" data-flex-grow="291" height="282" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2611.18562v2/fig_loop.png" srcset="/fig_loop_10402811460007162057_hu_61085ec3d784d6de.png 800w, https://arxiv.org/html/2611.18562v2/fig_loop.png 822w" width="822"></p>
+<p>动作接口描述机械臂末端的位置、朝向和夹爪状态. 这种抽象把跨机器人的差异放在接口描述和执行端. LIBERO 的单臂 Franka、RoboDojo 的双臂 ARX 和真实双臂 YAM 可以使用相同的交互协议.</p>
+<h3 id="从稀疏成功信号启动学习">从稀疏成功信号启动学习
+</h3><p>一条轨迹 $\tau_i$ 只有终局二值奖励:</p>
+$$
+R(\tau_i)=\mathbf{1}[\text{任务成功}].
+$$<p>对于同一任务、同一初始状态, 采样 $G=8$ 条轨迹, 使用 GRPO <a class="link ref-GRPO"></a> 的组归一化优势:</p>
+$$
+\widehat A_i=
+\frac{R(\tau_i)-\operatorname{mean}_jR(\tau_j)}
+{\operatorname{std}_jR(\tau_j)+\epsilon}.
+$$<p>同一条轨迹中, 所有轮次的推理 token 和动作 token 共享这个优势. 与 DAPO <a class="link ref-DAPO"></a> 类似, 全部成功或全部失败的组被丢弃并补采, 因为组内没有相对优劣信号.</p>
+<p>这里的难点是冷启动. 基础模型在前三个 LIBERO 套件上的成功率仅约 2%, 在 LIBERO-Long 上只有 0.4%. 因此作者没有一开始就混合全部困难任务, 而是使用逐步扩展的课程:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>训练内容</th>
+					<th>作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1–148 步</td>
+					<td>LIBERO-Goal、Spatial、Object</td>
+					<td>从已有少量成功的任务中获取信号</td>
+			</tr>
+			<tr>
+					<td>149–225 步</td>
+					<td>加入 LIBERO-Long</td>
+					<td>利用前一阶段迁移出的长任务能力继续训练</td>
+			</tr>
+			<tr>
+					<td>再训练 115 步</td>
+					<td>RoboDojo 的 general pickup 与 align blocks</td>
+					<td>扩展到另一仿真器和双臂机器人</td>
+			</tr>
+	</tbody>
+</table></div>
+<h3 id="异步更新与长上下文训练">异步更新与长上下文训练
+</h3><p>论文使用组归一化优势, 但<strong>不是直接套用带 PPO clipping 的标准 GRPO 目标</strong>. 将每个生成 token 的上下文简写为 $c_{i,t,k}$, 梯度估计为:</p>
+$$
+g=\frac{1}{N}\sum_i\widehat A_i\sum_{t,k}
+\left[
+\nabla_\theta\log\pi_\theta(y_{i,t}^k\mid c_{i,t,k})
+-\mathbb E_{v\sim\mu(\cdot\mid c_{i,t,k})}
+\nabla_\theta\log\pi_\theta(v\mid c_{i,t,k})
+\right].
+$$<p>$N$ 为 batch 中生成 token 总数, $\mu$ 是产生轨迹的 rollout 策略. 第一项是使用组内基线的 REINFORCE 更新; 第二项是 score-centering 校正. rollout 与训练完全异步, $\mu$ 通常比当前策略落后一到两个版本. 作者使用该校正处理不一致. (这里补充一下, 如果采样策略就是当前策略, 后面这项的平均期望就是 0)</p>
+<p>PEAR 另外引入了几个常用的 AI Infra 技术:</p>
+<ul>
+<li>基于 verl 与 LMCache, 将历史前缀 KV cache 卸载到 CPU 内存, 并控制并发量以维持较高命中率.</li>
+<li>一整条 episode 作为一个训练序列, 通过 FSDP、序列并行和梯度检查点容纳长上下文.</li>
+<li>后续基础设施加入使用模型自身 MTP 层的推测解码.</li>
+</ul>
+<h3 id="学到了什么">学到了什么
+</h3><p><img alt="实验结果" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2611.18562v2/fig_robust.svg"></p>
+<p>可以看到, 模型在 LIBERO 指标有所下降, 但是其在 LIBERO-Pro 上却保持了很好的性能, 证明其鲁棒性.</p>
+<p>另外 PEAR 保留了通用推理、编程和视觉能力, 但操作仍然依赖较长推理. 将推理强度从 xhigh 降到 low, LIBERO 成功率由 74.4% 降为 21.9%. 因此, 推理链也是一个部署时要注意的开销.</p>
+<p>核心总结一下, 就是 <strong>原本几乎不会操作机器人的推理模型, 可以通过仿真中的任务结果获得可迁移的机器人使用能力</strong>.</p>
+<!-- 
+## X-Harness
+
+<a class="link cite-X-Harness">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 是谷歌组织的一个较大批量的实验, 来验证同一个 VLM 和同一个底层动作策略, 仅改变 harness 可能产生的差异.
+
+论文覆盖 8 个仿真 benchmark、267 个任务、6 个主要 VLM 与 15 个 VLA/WAM checkpoint. 记录表合计 4,025 个配置单元和 489,380 次 rollout, 主文概括为超过 470,000 次. 此外还有本地量化模型的补充验证. 其主体不是单个新算法, 而是七项受控研究及由此组合的 X-Harness 参考方案.
+
+### Policy harness 的五个部分
+
+| 部分 | 内容 |
+| --- | --- |
+| Context | 指令、相机或视频历史、工具输出, 以及说明方向等约定的 task note |
+| Tools | 感知工具、运动原语, 以及接受语言子目标与步数预算的 VLA |
+| Policy code | 自由 Python 或固定模板, 读取实时状态并调用工具完成控制 |
+| Pre-test evolution | 在训练 episode 上根据失败反馈修改代码, 再通过回归检查选择版本 |
+| Run-time tier | 测试时是否以及何时调用 VLM |
+
+<div class="math-block"><p class="math-title">闭环代码不等于每一步都调用大模型</p>
+    
+
+代码可以持续读取图像、物体位置与夹爪状态, 根据反馈分支、重试, 因而本身就是闭环策略. VLM 不参与每一步, 并不等于机器人在开环执行.
+
+论文中的 Offline 指测试时不调用 VLM, 不是离线强化学习, 也不是预录一条固定动作轨迹. 预先生成的代码仍然可以在线调用感知工具和 VLA.
+
+
+</div>
+
+### 从 VLM 出发的四项研究
+
+#### 1. 应当输出哪一层动作
+
+在 RoboMME 的 Flash 实验中, 直接预测 gripper pose 为 13.1%, 关键位姿加运动规划器为 17.3%, 语言子目标交给 VLA 为 34.0%, 再在图像上标出二维目标点达到 51.9%.
+
+原因是“理解该拿什么”与“准确输出三维抓取姿态”不是同一种能力. 给 VLA 一个语言目标和视觉位置, 可以让已有低层操作能力负责运动细节. 另一种方式是由代码调用检测、分割和深度工具得到三维坐标, 再调用运动原语, 避免 VLM 凭图像直接猜数字.
+
+两条路线的选择取决于能力: 弱代码模型、接触复杂或深度不准时更适合交给 VLA; 强代码模型遇到 VLA 不擅长的分布变化时, 借助三维工具直接控制原语可能更好.
+
+#### 2. 失败有时来自上下文和感知
+
+记忆任务需要看到中间事件, 两帧摘要会丢失物体被藏到哪里、灯闪了几次等信息. task note 则消除“机器人右侧”和“图像右侧”一类约定歧义.
+
+另外, **在写代码之前给出检测结果**, 比只允许生成后的代码在运行时调用检测器更有效: 模型可以一开始就围绕已定位对象设计程序, 而不是生成脆弱的颜色阈值或像素启发式.
+
+三维工具的作用又依赖深度质量. 直接使用三维原语的代码会把定位误差带入动作, 而 VLA 的 RGB 闭环控制能吸收部分误差. 无深度传感器的 RoboDojo 则利用单目深度估计与已知机器人、桌面几何恢复尺度, 并非直接读取仿真真值.
+
+#### 3. 常规反馈交给代码, 异常再交给 VLM
+
+每个子目标都请求远端 VLM 会让机器人等待. 在 RoboMME 的对比中, Offline 代码完成 episode 约需 31–35 秒, 在线方案为 43–327 秒.
+
+关键并不是提前写一份固定计划, 而是把“检查是否抓住”“未成功则重新靠近”等常规反馈写进代码. 当 guard 检测到停滞或失败时, 再请求 VLM 进行高层恢复. 论文的 wait-adjusted step rate 包含等待 VLM 的时间, 不能当作模型自身的 token 生成速度.
+
+#### 4. 模板是否有效取决于代码能力
+
+论文比较 coroutine、条件—动作规则、行为树、PDDL 和 ReKep 等五种结构与自由 Python. 模板为较弱模型提供约束, 但也会限制强模型的表达能力. 汇总效应中, Flash 为 +7.6 个百分点, Sonnet 为 −5.9, Opus 为 −3.0.
+
+因此, “更结构化”不是无条件更好. 强模型往往已经能在自由 Python 中组织紧凑的状态机与闭环逻辑, 额外模板反而可能妨碍它适应任务变化.
+
+### 从 VLA 出发的三项研究
+
+#### 5. Harness 应根据底层策略的强弱分配工作
+
+如果 VLA 在标准任务上已经很强, 最好的高层代码可能只是把任务交给它. 在需要记忆、推理或面对空间与目标变化的任务中, harness 才补充子目标、状态记忆、条件逻辑, 或切换到三维原语.
+
+这也是作者所说的 capability-aware routing: 不固定要求 VLM 总指挥每个动作, 而是根据底层策略缺什么来组织执行.
+
+#### 6. 执行反馈驱动代码演化, 但修改必须经过筛选
+
+初始代码即使来自强 VLM, 也常遗漏物理边界情况. 在训练 episode 上运行、收集失败反馈并修改, 前四轮通常带来大部分收益, 到八轮后趋于平台.
+
+选择机制同样重要: 只有训练成功率提高且没有明显回退的修改才保留. 不经过验证的修改会破坏此前已经处理好的情况. 只提供动作日志与二值成功信号, 仍能保留大部分演化收益; 并不总需要仿真器内部诊断.
+
+演化对象也不必总是整段策略代码. 固定初始策略、修改跨任务共享的感知和动作工具库, 在论文相应设置中四轮可达到八轮完整代码演化的效果.
+
+#### 7. 在线介入需要区分接管与多轮恢复
+
+| 模式 | VLM 调用时机 | 特点 |
+| --- | --- | --- |
+| Offline | 测试时不调用 | 已演化代码负责常规执行和重试 |
+| Semi-online | 失败信号触发 | 正常流程不等待 VLM, 异常时介入 |
+| Full-online | 每个子目标都调用 | 更高调用成本, 对困难任务帮助更明显 |
+
+Semi-online 中还有关键区别: 一次性生成接管动作或替代代码, 可能覆盖此前演化得到的修复; 多轮 rescue 则每一步都检查新的图像与动作结果, 逐步恢复.
+
+在 RoboCasa365 的相应配置中, 多轮 rescue 接近 Full-online 的表现, VLM token 使用量减少 42%, 因为超过一半 episode 根本不需要触发救援. 这一结论是有条件的: 对可靠代码应少干预, 对训练时已暴露的困难任务则保留在线推理.
+
+### 七条经验如何组成 X-Harness
+
+下面根据 §3、§5–6 概括流程, 不是论文中编号算法的逐行翻译.
+
+<div class="math-block math-algo">
+    <p class="math-title">算法<span class="math-subtitle">X-Harness 的离线演化与按需恢复</span></p>
+    
+
+1. 为任务准备指令、历史与约定说明, 先调用感知工具提供初始对象信息.
+2. 根据 VLM 代码能力选择模板或自由 Python, 生成能读取实时反馈的控制程序.
+3. 在训练 episode 上运行, 收集失败日志, 修改策略或共享工具库.
+4. 对修改进行回归检查, 保留有效版本; 通常执行 4–8 轮.
+5. 冻结选出的代码, 在未见测试 episode 上执行. 底层 VLA 能完成的动作优先交给 VLA.
+6. 对允许在线恢复的任务, 仅在物理失败或停滞信号触发时调用 VLM, 逐步观察并救援.
+
+
+</div>
+
+Table 2 中, 由 Opus 生成并演化的 Offline 策略取得如下结果:
+
+| Benchmark | 基础策略重跑 | X-Harness | 变化 |
+| --- | ---: | ---: | ---: |
+| LIBERO-PRO, 四类变化合并 | 58.6% | 95.4% | +36.8 个百分点 |
+| 标准 LIBERO | 97.2% | 96.1% | −1.1 个百分点 |
+| RoboTwin 2.0 | 76.6% | 88.6% | +12.0 个百分点 |
+| VLABench | 25.5% | 68.3% | +42.8 个百分点 |
+
+这些结果体现了“在基础策略薄弱处补能力”, 而不是 harness 必然提高所有任务成绩. 同时, VLA-alone 没有完整 harness 的工具和代码, 表中提升是整个系统组合的收益, 不能全部归因于 VLM 推理本身.
+
+另一个容易忽略的注脚是 RoboMME: harness 调用的是接受子目标的 MME-VLA 变体, 而表中 Official 与 Rerun 是最强记忆变体. 因此其 +39.7 不能理解为在完全相同 checkpoint 上仅加一个外壳的严格消融.
+
+### 与 PEAR 放在一起看
+
+PEAR 通过参数更新让模型直接输出机器人动作; X-Harness 则保持模型冻结, 通过感知工具、代码与底层策略补齐能力. 后者观察到的“冻结 VLM 直接预测位姿效果差”, 不等于否定 PEAR 的训练结果.
+
+X-Harness 的泛化主要体现为: 在某任务的训练 episode 上演化后, 对该任务的新 seed、布局与扰动进行盲测. 这与一套通用参数直接零样本处理完全未见任务不同. 测试时零 VLM 调用也不意味着没有预先代码生成、演化和工具推理成本.
+
+附录的真实机器人部分还区分了记录回放与真实执行: 双箱记忆包含盲测录像上的 Offline replay, 舀豆任务有真实硬件运行. 其中代码判断准确率、动作 chunk 有效性和真实完整任务成功率是不同指标, 不应把接近 100% 的前两类结果写成全面真实操作成功率. -->
+<h2 id="fast-rua">Fast-RUA
+</h2><p><a class="link cite-Fast-RUA">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> <a class="link ref-Fast-RUA-Paper"></a> 接着处理 PEAR 暴露的速度问题: 机器人如果每一步都先生成数千 token, 即使能完成任务, 也很难提供流畅交互. 但直接降低推理强度又会明显损伤能力.</p>
+<p>Fast-RUA 的思路是同时改变模型的工作量和训练分布: <strong>把几何计算交给工具, 用短响应示范建立行为起点, 再用仿真 RL 提升成功率与泛化</strong>.</p>
+<p><img alt="Fast-RUA" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.06021v1/fast_rua_method.png"></p>
+<h3 id="3d-工具">3D 工具
+</h3><p>每个 episode 创建一个 Python 会话, 变量和函数可以跨轮保留. 模型生成代码调用工具, 执行结果再进入上下文. 将 Python 会话也计入状态 $S_k$.</p>
+$$
+\begin{aligned}
+a_k&\sim p_\theta(\cdot\mid H_k),\\
+(S_{k+1},o_{k+1})&\leftarrow\operatorname{Exec}(S_k,\operatorname{calls}(a_k)),\\
+H_{k+1}&=\operatorname{Update}(H_k,a_k,o_{k+1}).
+\end{aligned}
+$$<p>一次回复可以包含多个顺序执行的调用, 反馈包括打印内容、最后一个表达式的结果、错误或请求的相机图像.</p>
+<p>工具接口包括观察、移动、夹爪控制与定位. <code>robot.find</code> 根据描述或图像位置返回候选 mask; <code>robot.measure</code> 根据 mask 或位置估计中心与尺寸, 可以利用深度点.</p>
+<h3 id="sft">SFT
+</h3><p>作者让 GPT-6 Astra 使用同一套 harness, 在 RoboDojo、LIBERO-PRO、RoboTwin 2.0 和 RoboCasa 中生成示范.</p>
+<p>为减少遗忘, 同时加入 FineVision 与 LLaVA-OneVision-1.5 的 VQA 样本, 使用基础模型在 thinking 模式下生成的推理与答案作为目标. 两类样本等量采样, 损失分别按各自 token 数归一化:</p>
+$$
+\mathcal L_{\mathrm{SFT}}(\theta)=
+-\frac12\sum_{s\in\{\mathrm{robot},\mathrm{VQA}\}}
+\frac{1}{|T_s|}\sum_{t\in T_s}\log p_\theta(y_t\mid h_t).
+$$<h3 id="online-rl">Online RL
+</h3><p>从 SFT checkpoint 出发, 在四个标准 LIBERO 套件进行在线 RL. 对同一任务与初始状态采样 8 条 rollout, 保留成功和失败混合的组; 全成功的初始状态后续减少采样频率.</p>
+$$
+A_{i,t}=m_{i,t}\frac{R_i-\overline R_g}{\sigma_g+10^{-6}},
+$$<p>其中 $m_{i,t}$ 只在策略生成 token 上为 1. 所有轮次的代码与简短说明共享 episode 优势.</p>
+<h3 id="token-长度限制">token 长度限制
+</h3><p>加入三维 harness 本身就把 RoboLab-120 的基础模型成功率从 5.4% 提高到 20.0%. 但直接在 harness 上做 RL, 不经过短响应 SFT, 推理过程会增长到很长.</p>
+<p>作者尝试了 CoT 长度惩罚, 随超出长度线性增加. 它确实缩短了响应, 但收敛需要更多 RL 更新. 在 RoboLab 上, 直接 RL 为 45.0%, 而 SFT 后再 RL 为 50.8%.</p>
+<p>因此, SFT 不仅是给 RL 提供成功起点, 还提前教会模型用简短输出组织工具调用; RL 则在这一行为分布上继续优化.</p>
+<h3 id="实验与效率">实验与效率
+</h3><p>RoboLab-120 没有出现在 SFT 数据和 RL 环境中. 作者在 120 个任务上每个运行两个 seed, 使用默认布局:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th style="text-align: right">RoboLab-120 成功率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>基础模型 + 同一 harness</td>
+					<td style="text-align: right">20.0%</td>
+			</tr>
+			<tr>
+					<td>加入 SFT</td>
+					<td style="text-align: right">42.1%</td>
+			</tr>
+			<tr>
+					<td>SFT + LIBERO RL</td>
+					<td style="text-align: right">50.8%</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>模型零样本部署到有外部和腕部 RGB-D 相机的 Franka Research 3, 不使用真实机器人训练数据. 五个任务各做 10 次试验, 基础模型与 Fast-RUA 使用同一 harness:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>任务</th>
+					<th style="text-align: right">基础模型 + Harness</th>
+					<th style="text-align: right">Fast-RUA</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>按颜色将方块放入抽屉</td>
+					<td style="text-align: right">0%</td>
+					<td style="text-align: right">50%</td>
+			</tr>
+			<tr>
+					<td>按管盖颜色分拣试管</td>
+					<td style="text-align: right">30%</td>
+					<td style="text-align: right">80%</td>
+			</tr>
+			<tr>
+					<td>将记号笔放入杯子</td>
+					<td style="text-align: right">20%</td>
+					<td style="text-align: right">70%</td>
+			</tr>
+			<tr>
+					<td>递交小树</td>
+					<td style="text-align: right">30%</td>
+					<td style="text-align: right">70%</td>
+			</tr>
+			<tr>
+					<td>用数字块完成算式</td>
+					<td style="text-align: right">10%</td>
+					<td style="text-align: right">80%</td>
+			</tr>
+			<tr>
+					<td>总体</td>
+					<td style="text-align: right">18% (9/50)</td>
+					<td style="text-align: right">70% (35/50)</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>另有手写方程求解与三盘汉诺塔的定性展示, 不包含在上述 50 次定量评测中. 同理, Fast-RUA 的 70% 与 PEAR 的 60% 使用不同机器人、任务和试验集, 不是可直接排名的结果.</p>
+<p>论文将 inference latency 定义为从提交当前观察到收到完整工具调用的时间, 报告低于一秒. 物理移动仍由机器人控制器执行, 整个任务也仍可能需要几十秒到数分钟.</p>
+
+
+    
+<div class="article-references">
+    <h4>参考文献</h4>
+    <ul class="reference-list">
+        
+        <li>
+            <span id="reference-1" name="PEAR-Paper" data-author="Tang et al., 2026">
+                Tang, J., Zhang, Z., Guo, J., Zhao, F., Zhao, Y., Li, Z., Li, X., Zhao, Y., Bian, S., Liu, Z., and Han, S. Training Reasoning Models in Simulation to Natively Use Real Robots. arXiv:2611.18562, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-2" name="X-Harness-Paper" data-author="Lai et al., 2026">
+                Lai, Y., Zhong, J., Li, Y.-J., Wang, L., Liu, C., Tang, Y., Li, M., Xiao, X., Yang, X., Zhao, L., Mai, Z., and Fan, R. Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents. arXiv:2611.34778, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-3" name="Fast-RUA-Paper" data-author="RobotEra RUA Team, 2026">
+                RobotEra RUA Team. Fast-RUA: Post-Training a Real-Time Robot-Use Agent. arXiv:2612.06021, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-4" name="GRPO" data-author="Shao et al., 2024">
+                Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-5" name="DAPO" data-author="Yu et al., 2025">
+                Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai, W., Fan, T., Liu, G., Liu, L., et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.
+            </span>
+        </li>
+        
+    </ul>
+</div>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/agent/">Agent</a>
+        
+            <a href="/tags/robotics/">Robotics</a>
+        
+            <a href="/tags/rl/">RL</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>本文遵循 CC BY-NC-SA 4.0 协议</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/paper-reading/cua/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">论文阅读 - Computer-Using Agent</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/recursive-self-improvement/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 递归自我改进" height="150" loading="lazy" src="/p/paper-reading/recursive-self-improvement/cover_hu_236adb064cc6f1a.png" srcset="/p/paper-reading/recursive-self-improvement/cover_hu_236adb064cc6f1a.png 1x, /p/paper-reading/recursive-self-improvement/cover_hu_d17d85c03ff42734.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #cda88d80 0%, #2e231fC0 100%);">
+            <h2 class="article-title">论文阅读 - 递归自我改进</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/asynchronous-inference/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 异步推理" height="150" loading="lazy" src="/p/paper-reading/asynchronous-inference/cover_hu_5ca67a6db97374dc.png" srcset="/p/paper-reading/asynchronous-inference/cover_hu_5ca67a6db97374dc.png 1x, /p/paper-reading/asynchronous-inference/cover_hu_5d275a99b209ab24.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #45a7c480 0%, #122134C0 100%);">
+            <h2 class="article-title">论文阅读 - 异步推理</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/agent-tool-use/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - 智能体工具调用" height="150" loading="lazy" src="/p/paper-reading/agent-tool-use/cover_hu_fbdb7460171382a4.png" srcset="/p/paper-reading/agent-tool-use/cover_hu_fbdb7460171382a4.png 1x, /p/paper-reading/agent-tool-use/cover_hu_c020b86732f1c6be.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #d12e2480 0%, #0e141cC0 100%);">
+            <h2 class="article-title">论文阅读 - 智能体工具调用</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/p/paper-reading/gui-agents/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读 - GUI 智能体" height="150" loading="lazy" src="/p/paper-reading/gui-agents/cover_hu_f815951a94f9f94a.png" srcset="/p/paper-reading/gui-agents/cover_hu_f815951a94f9f94a.png 1x, /p/paper-reading/gui-agents/cover_hu_f0655a96fc023088.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #a8b0ca80 0%, #28282aC0 100%);">
+            <h2 class="article-title">论文阅读 - GUI 智能体</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2025 - 
+        
+        2026 LeoDreamer
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.043d659a2679f7cfce18735147f0d7319c2b048d39d76c3116d56fb22b880be9.js" defer></script>
+
+
+    </body>
+</html>

@@ -5,23 +5,29 @@
         <description>Recent content in Tags on LeoDreamer</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
-        <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://LeoDreamer2004.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://LeoDreamer2004.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
             <title>Agent</title>
             <link>https://LeoDreamer2004.github.io/tags/agent/</link>
-            <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
             <guid>https://LeoDreamer2004.github.io/tags/agent/</guid>
+            <description></description>
+        </item><item>
+            <title>RL</title>
+            <link>https://LeoDreamer2004.github.io/tags/rl/</link>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+            <guid>https://LeoDreamer2004.github.io/tags/rl/</guid>
+            <description></description>
+        </item><item>
+            <title>Robotics</title>
+            <link>https://LeoDreamer2004.github.io/tags/robotics/</link>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+            <guid>https://LeoDreamer2004.github.io/tags/robotics/</guid>
             <description></description>
         </item><item>
             <title>GUI</title>
             <link>https://LeoDreamer2004.github.io/tags/gui/</link>
             <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
             <guid>https://LeoDreamer2004.github.io/tags/gui/</guid>
-            <description></description>
-        </item><item>
-            <title>RL</title>
-            <link>https://LeoDreamer2004.github.io/tags/rl/</link>
-            <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-            <guid>https://LeoDreamer2004.github.io/tags/rl/</guid>
             <description></description>
         </item><item>
             <title>ICLR</title>
