@@ -11,8 +11,14 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; Updated upstream
 
-<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css"><meta property='og:title' content="机器学习基础(11) —— 奇异值分解与主成分分析简介">
+<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css">
+=======
+
+<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css">
+>>>>>>> Stashed changes
+<meta property='og:title' content="机器学习基础(11) —— 奇异值分解与主成分分析简介">
 <meta property='og:description' content="奇异值分解 用 $R(A)$ 表达 $\\mathrm{Im}(A)$, $N(A)$ 表达 $\\mathrm{Ker}(A)$. 则 $\\mathrm{dim} R(A) = \\mathrm{rank}(A)$, $\\mathrm{dim} R(A) + \\mathrm{dim} N(A) = n$.\n定理奇异值分解\n对任意矩阵 $A$, 存在正交矩阵 $U$ 和 $V$, 以及对角矩阵 $\\Sigma$ 使得:\n$$ A = U \\Sigma V^\\top $$ 证明\n$A^\\top A$ 是对称的, $\\mathrm{rank}(A^\\top A) = r$, 则特征值 $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\lambda_r > 0 = \\lambda_{r+1} = \\lambda_{r+2} = \\cdots \\lambda_n$, 可正交对角化:\n$$A^\\top A = V \\Lambda V^\\top $$ 把 $V$ 分成两部分 $V=[V_1, V_2]$, 其中 $V_1 = [v_1, \\cdots, v_r]$, $V_2 = [v_{r+1}, \\cdots, v_n]$. 显见 $v_{r+1}, \\cdots, v_n$ 恰好构成 $N(A^\\top A)$ 的标准正交基.\n从 $V_1 = [v_1, \\cdots, v_r]$ 出发考虑 $U_1 = [u_1, \\cdots, u_r]$:\n$$ u_i = \\frac{1}{\\sqrt{\\lambda_i}} A v_i $$ 则容易验证 $u_i$ 是 $R(A)$ 的标准正交基. $R(A)$ 的正交补是 $N(A^\\top )$, 考虑其一组正交基 $U_2 = [u_{r+1}, \\cdots, u_n]$, 则 $U = [U_1, U_2]$ 是正交矩阵. 记:\n$$ \\Sigma_1 = \\mathrm{diag}(\\sqrt{\\lambda_1}, \\cdots, \\sqrt{\\lambda_r}) \\\\ \\Sigma = \\begin{bmatrix} \\Sigma_1 & 0 \\\\ 0 & 0 \\end{bmatrix} $$ 则可以得出 $U_1\\Sigma_1 = AV_1$. 则:\n$$ U \\Sigma V^\\top = [U_1, U_2] \\begin{bmatrix} \\Sigma_1 & 0 \\\\ 0 & 0 \\end{bmatrix} \\begin{bmatrix} V_1^\\top \\\\ V_2^\\top \\end{bmatrix} = U_1 \\Sigma_1 V_1^\\top = AV_1V_1^\\top = A $$">
 <meta property='og:url' content='https://LeoDreamer2004.github.io/p/machine-learning-base/pca/'>
 <meta property='og:site_name' content='LeoDreamer'>

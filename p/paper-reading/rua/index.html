@@ -11,8 +11,14 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; Updated upstream
 
-<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css"><meta property='og:title' content="论文阅读 - Robot-Use Agent">
+<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css">
+=======
+
+<link rel="stylesheet" href="/scss/style.min.c27ccea14bff4beef509347b816c38d9d308bb0e2dd4b9e29040c808dbbe8214.css">
+>>>>>>> Stashed changes
+<meta property='og:title' content="论文阅读 - Robot-Use Agent">
 <meta property='og:description' content="从会思考到会动手">
 <meta property='og:url' content='https://LeoDreamer2004.github.io/p/paper-reading/rua/'>
 <meta property='og:site_name' content='LeoDreamer'>
@@ -269,6 +275,18 @@
         </a>
     </li>
     
+    <li>
+        <a href="https://arxiv.org/abs/2612.14929v1" id="related-material-4" name="SpecRUA" target="_blank" rel="noopener noreferrer">
+            SpecRUA: Speculative Robot-Use Agents
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2612.17172v1" id="related-material-5" name="PyRUA-Coder" target="_blank" rel="noopener noreferrer">
+            PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent
+        </a>
+    </li>
+    
 </ol>
         </div>
     </section>
@@ -311,6 +329,31 @@
         <li><a href="#online-rl">Online RL</a></li>
         <li><a href="#token-长度限制">token 长度限制</a></li>
         <li><a href="#实验与效率">实验与效率</a></li>
+      </ol>
+    </li>
+    <li><a href="#specrua">SpecRUA</a>
+      <ol>
+        <li><a href="#一次动作需要多少轮推理">一次动作需要多少轮推理</a></li>
+        <li><a href="#只读推测-read-only-speculation">只读推测 (Read-only Speculation)</a></li>
+        <li><a href="#动作推测-action-speculation">动作推测 (Action Speculation)</a>
+          <ol>
+            <li><a href="#抓取前的动作草案">抓取前的动作草案</a></li>
+            <li><a href="#放置查询的准备与验证">放置查询的准备与验证</a></li>
+          </ol>
+        </li>
+        <li><a href="#节省时间">节省时间</a></li>
+        <li><a href="#实验结果">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#pyrua-coder">PyRUA-Coder</a>
+      <ol>
+        <li><a href="#统一的机器人接口">统一的机器人接口</a></li>
+        <li><a href="#code-as-action">Code as Action</a></li>
+        <li><a href="#残余上下文推理-residual-contextual-reasoning-rcr">残余上下文推理 (Residual Contextual Reasoning, RCR)</a></li>
+        <li><a href="#残余上下文蒸馏-residual-context-distillation">残余上下文蒸馏 (Residual Context Distillation)</a></li>
+        <li><a href="#多仿真环境联合强化学习">多仿真环境联合强化学习</a></li>
+        <li><a href="#注释的作用">注释的作用</a></li>
+        <li><a href="#推理效率">推理效率</a></li>
       </ol>
     </li>
   </ol>
@@ -394,7 +437,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 5 分钟
+                        阅读时长: 14 分钟
                     </time>
                 
             </div>
@@ -436,6 +479,31 @@
         <li><a href="#online-rl">Online RL</a></li>
         <li><a href="#token-长度限制">token 长度限制</a></li>
         <li><a href="#实验与效率">实验与效率</a></li>
+      </ol>
+    </li>
+    <li><a href="#specrua">SpecRUA</a>
+      <ol>
+        <li><a href="#一次动作需要多少轮推理">一次动作需要多少轮推理</a></li>
+        <li><a href="#只读推测-read-only-speculation">只读推测 (Read-only Speculation)</a></li>
+        <li><a href="#动作推测-action-speculation">动作推测 (Action Speculation)</a>
+          <ol>
+            <li><a href="#抓取前的动作草案">抓取前的动作草案</a></li>
+            <li><a href="#放置查询的准备与验证">放置查询的准备与验证</a></li>
+          </ol>
+        </li>
+        <li><a href="#节省时间">节省时间</a></li>
+        <li><a href="#实验结果">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#pyrua-coder">PyRUA-Coder</a>
+      <ol>
+        <li><a href="#统一的机器人接口">统一的机器人接口</a></li>
+        <li><a href="#code-as-action">Code as Action</a></li>
+        <li><a href="#残余上下文推理-residual-contextual-reasoning-rcr">残余上下文推理 (Residual Contextual Reasoning, RCR)</a></li>
+        <li><a href="#残余上下文蒸馏-residual-context-distillation">残余上下文蒸馏 (Residual Context Distillation)</a></li>
+        <li><a href="#多仿真环境联合强化学习">多仿真环境联合强化学习</a></li>
+        <li><a href="#注释的作用">注释的作用</a></li>
+        <li><a href="#推理效率">推理效率</a></li>
       </ol>
     </li>
   </ol>
@@ -650,7 +718,7 @@ X-Harness 的泛化主要体现为: 在某任务的训练 episode 上演化后, 
     <span class="material-name">Unknown-material</span> 
 </a> <a class="link ref-Fast-RUA-Paper"></a> 接着处理 PEAR 暴露的速度问题: 机器人如果每一步都先生成数千 token, 即使能完成任务, 也很难提供流畅交互. 但直接降低推理强度又会明显损伤能力.</p>
 <p>Fast-RUA 的思路是同时改变模型的工作量和训练分布: <strong>把几何计算交给工具, 用短响应示范建立行为起点, 再用仿真 RL 提升成功率与泛化</strong>.</p>
-<p><img alt="Fast-RUA" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.06021v1/fast_rua_method.png"></p>
+<p><img alt="Fast-RUA" class="gallery-image" data-flex-basis="728px" data-flex-grow="303" height="267" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.06021v1/fast_rua_method.png" srcset="/fast_rua_method_11286768151190068792_hu_93169c484ad170a.png 800w, https://arxiv.org/html/2612.06021v1/fast_rua_method.png 810w" width="810"></p>
 <h3 id="3d-工具">3D 工具
 </h3><p>每个 episode 创建一个 Python 会话, 变量和函数可以跨轮保留. 模型生成代码调用工具, 执行结果再进入上下文. 将 Python 会话也计入状态 $S_k$.</p>
 $$
@@ -745,6 +813,222 @@ $$<p>其中 $m_{i,t}$ 只在策略生成 token 上为 1. 所有轮次的代码�
 </table></div>
 <p>另有手写方程求解与三盘汉诺塔的定性展示, 不包含在上述 50 次定量评测中. 同理, Fast-RUA 的 70% 与 PEAR 的 60% 使用不同机器人、任务和试验集, 不是可直接排名的结果.</p>
 <p>论文将 inference latency 定义为从提交当前观察到收到完整工具调用的时间, 报告低于一秒. 物理移动仍由机器人控制器执行, 整个任务也仍可能需要几十秒到数分钟.</p>
+<h2 id="specrua">SpecRUA
+</h2><p>Fast-RUA 缩短了模型单轮推理的时间. 但即使模型推理得足够快, 机械臂执行动作也需要一定的时间. 这段时间里, 模型能否提前准备下一轮的工具调用?</p>
+<p><a class="link cite-SpecRUA">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 将<a class="link" href="/p/paper-reading/asynchronous-inference/" >异步推理</a>中的推测执行引入了 RUA. 这里有一个问题: 机械臂一旦移动, 原先观测到的物体位置就可能失效, 而执行错误的动作也很难回滚.</p>
+<h3 id="一次动作需要多少轮推理">一次动作需要多少轮推理
+</h3><p>以“将柜子上的黑碗放到盘子上”为例. 在机械臂真正移动之前, 模型可能先后调用定位工具找到碗和盘子, 再根据碗的位置调用抓取规划器, 最后从候选位姿中选出一个.</p>
+<p>作者将前面这些不改变物理状态的调用称为只读调用, 以改变物理状态的动作为界, 将一条轨迹划分为若干阶段. 记第 $t$ 个阶段的观测为 $o_t$, 模型推理为 $r$, 只读调用为 $c$, 机器人动作为 $a$, 则一个阶段可以写成</p>
+$$
+o_t \to \underbrace{r_{t,1}\to c_{t,1}\to\cdots\to r_{t,n_t}\to c_{t,n_t}}_{n_t\text{ 轮只读调用}}
+\to r_{t,n_t+1}\to a_t\to o_{t+1}.
+$$<p>也就是说, 机械臂只动了一次, 目标模型却要推理 $n_t+1$ 次. 这期间有两段时间可以利用: 一是目标模型推理时, 可以并行执行一些只读调用; 二是机械臂移动时, 可以准备下一阶段的查询.</p>
+<p><img alt="SpecRUA 的两类推测执行" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.14929v1/SpecRUA_Overall_Pipeline_r1.svg"></p>
+<h3 id="只读推测-read-only-speculation">只读推测 (Read-only Speculation)
+</h3><p>在同一阶段内, 所有只读调用都基于同一次观测 $o_t$. 根据调用参数能否提前确定, 作者采用了两种方式.</p>
+<ul>
+<li>
+<p><strong>物体定位 (Speculative Grounding).</strong> 模型在任意一轮会查询什么其实很难预测, 但在任务开始和动作失败这两个时间点, 需要重新定位的物体往往很明确.
+例如任务开始时, 在目标模型进行第一轮推理的同时, 本地草稿模型分别为操作对象和放置目标生成定位查询, 即“黑碗”和“盘子”. 如果上一次抓取失败, 则只需针对失败的动作重新预测一次查询. 草稿模型也可以放弃预测.
+这里推测的是<strong>要查询的内容</strong>, 物体的位置仍由视觉工具在 $o_t$ 的图像快照上测得. 每次向目标模型发起新请求前, 系统将已经完成的结果整理成物体中心、包围框等信息, 追加到上下文中. 这样目标模型可能直接利用已有测量结果, 省去一次专门发起查询的推理.</p>
+</li>
+<li>
+<p><strong>抓取规划预取 (Grasp Planning Prefetch).</strong> 有些调用的参数可以直接从上一次调用的结果中得到. 例如定位到碗后, 如果使用哪只机械臂等参数已经确定, 系统便对排名第一的定位候选提前运行抓取规划器, 无须再调用草稿模型.</p>
+</li>
+</ul>
+<p>这两者节省的时间有所不同. 预取时目标模型仍会发起抓取规划请求, 只是相同请求若已完成, 可以直接返回结果; 若仍在运行, 则只需等待剩余的计算. 如果目标模型选择了另一个物体, 就按原流程重新计算.</p>
+<h3 id="动作推测-action-speculation">动作推测 (Action Speculation)
+</h3><p>跨越两个阶段时, 可以提前准备的内容有两类: 当前要执行的动作草案, 以及动作执行完毕后需要发起的查询.</p>
+<h4 id="抓取前的动作草案">抓取前的动作草案
+</h4><p>抓取规划器通常会返回多个候选位姿. 当夹爪处于张开状态, 且目标模型本轮只调用了抓取规划器时, 系统先排除超出工作空间、逆运动学无解或与当前位姿相同的候选, 再由草稿模型从中选择一个, 也可以不作推荐.</p>
+<h4 id="放置查询的准备与验证">放置查询的准备与验证
+</h4><p>假设机械臂已经夹住碗, 正在将它抬起. 接下来要将碗移到盘子上方, 显然需要知道两者的相对位置. 但在碗还没有抬起来时, 如何提前定位它?</p>
+<p>作者将一次查询拆成了准备和执行两部分:</p>
+<ol>
+<li><strong>动作执行中</strong>. 草稿模型根据已提交的动作、目标模型的计划和 $o_t$, 判断下一步是否涉及放置. 如果是, 则确定移动物体、放置目标和用于测量的相机, 并在当前图像上检查两个对象是否清晰、无歧义. 此时不预测坐标.</li>
+<li><strong>动作执行后</strong>. 若动作成功且查询准备就绪, 才在新观测 $o_{t+1}$ 上分别定位碗和盘子. 如果抓取失败, 那么为放置准备的查询自然也就失效了.</li>
+</ol>
+<p>还有一个问题: 草稿模型是在旧图像上确认的对象, 新图像中定位到的还是不是同一个物体? 如果每次都再请求模型检查一遍, 又会引入一轮串行推理.</p>
+<p>这里可以利用两个物理约束. 在固定相机下, 盘子应当保持不动, 而碗应当随夹爪做刚体运动. 因此可以根据夹爪前后的位姿, 将新观测中碗的可见点变换回抓取前的坐标, 再与旧的 RGB-D 图像比较; 对于盘子则直接比较. 若先前的检查和这两项几何检验都通过, 就可以复用原来的判断. 否则由草稿模型在新图像上复核, 仍不能确认则丢弃结果.</p>
+<h3 id="节省时间">节省时间
+</h3><p><img alt="SpecRUA 实例" class="gallery-image" data-flex-basis="611px" data-flex-grow="254" height="776" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/p/paper-reading/rua/specrua-example.png" srcset="/p/paper-reading/rua/specrua-example_hu_1b77d53073b0625c.png 800w, /p/paper-reading/rua/specrua-example_hu_57a180f389dc7483.png 1600w, /p/paper-reading/rua/specrua-example.png 1978w" width="1978"></p>
+<p>从提交动作 $a_t$ 到获得下一阶段的 $m$ 个查询结果, 串行执行需要等待动作完成, 再逐轮推理并调用工具. 推测成功时, 查询准备与机械臂运动并行:</p>
+$$
+\begin{aligned}
+L_t^{\rm seq}
+&=\Delta_t^{\rm act}+\sum_{j=1}^m
+(\Delta_{t+1,j}^{\rm llm}+\Delta_{t+1,j}^{\rm tool}),\\
+L_t^{\rm spec}
+&=\max\{\Delta_t^{\rm act},\Delta_t^{\rm prep}\}
++\sum_{j=1}^m\Delta_{t+1,j}^{\rm tool}.
+\end{aligned}
+$$<p>如果查询准备时间不超过动作执行时间, 理想情况下就能省去目标模型发起查询的 $m$ 轮推理. 真正依赖新图像的工具计算仍然要做.</p>
+<p>在论文 Figure 3 的例子中, 从碗被抬起到发出下一条移动指令, 原来的 ORA 调用了 3 次目标模型, 耗时 52.0 s; SpecRUA 只调用了 1 次, 耗时 13.4 s.</p>
+<h3 id="实验结果">实验结果
+</h3><p>作者在 ORA 上加入上述两种推测机制, 以 DeepSeek-V4.1-Flash 为目标模型, Qwen3.6-35B-A3B 为草稿模型.</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>任务</th>
+					<th style="text-align: right">成功率 (ORA → SpecRUA)</th>
+					<th style="text-align: right">平均端到端耗时 (ORA → SpecRUA)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>LIBERO-Pro</td>
+					<td style="text-align: right">82.1% → 87.9%</td>
+					<td style="text-align: right">795.0 s → 644.2 s</td>
+			</tr>
+			<tr>
+					<td>RoboTwin 2.0</td>
+					<td style="text-align: right">73.3% → 80.7%</td>
+					<td style="text-align: right">1145.7 s → 941.6 s</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这里与之前讨论的 Speculative Actions 有一点区别. SpecRUA 会将提前得到的测量结果和动作草案加入目标模型的上下文, 因此即使最终动作仍由目标模型决定, 执行轨迹也可能发生变化.</p>
+<h2 id="pyrua-coder">PyRUA-Coder
+</h2><p><a class="link cite-PyRUA-Coder">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 讨论了一个与 Fast-RUA 密切相关的问题: 如果模型已经用代码描述了接下来要做的事, 还有多少内容需要用自然语言再推理一遍?</p>
+<h3 id="统一的机器人接口">统一的机器人接口
+</h3><p>PyRUA-Coder 在不同的仿真器和真实机器人上使用同一套系统提示和 Python 接口. 不同机械臂的名称、基座位姿、夹爪开合范围和相机参数等信息则单独写在 Embodiment Card 中, 更换机器人时替换这张卡片即可.</p>
+<p>模型可以调用的函数分为三类:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>类别</th>
+					<th>接口示例</th>
+					<th>作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>观测</td>
+					<td><code>robo.image</code>, <code>robo.state</code></td>
+					<td>查看相机图像、机械臂和夹爪状态</td>
+			</tr>
+			<tr>
+					<td>感知</td>
+					<td><code>robo.segment</code>, <code>robo.back_project</code></td>
+					<td>分割目标物体, 将图像上的点反投影到三维空间</td>
+			</tr>
+			<tr>
+					<td>执行与终止</td>
+					<td><code>robo.move_to</code>, <code>robo.set_gripper</code>, <code>finish</code></td>
+					<td>移动末端、调整夹爪开合或结束任务</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这里并没有提供一个训练好的 VLA 或预先编写的抓取技能. 例如要把方块放进盒子里, 模型仍需要自己决定抓哪个位置、从哪个方向接近、何时松开夹爪.</p>
+<p>那么, 是否可以只提供原始图像, 将三维定位也交给模型完成? 作者在 LIBERO-PRO 上逐层移除感知工具, 观察基础模型 Qwen3.8-27B 的表现:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>可用的感知信息</th>
+					<th style="text-align: right">成功率</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>分割、深度与相机标定</td>
+					<td style="text-align: right">28.8%</td>
+			</tr>
+			<tr>
+					<td>去掉分割</td>
+					<td style="text-align: right">22.5%</td>
+			</tr>
+			<tr>
+					<td>再去掉深度反投影, 保留相机矩阵</td>
+					<td style="text-align: right">12.5%</td>
+			</tr>
+			<tr>
+					<td>仅保留 RGB 图像</td>
+					<td style="text-align: right">0.0%</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>相比之下, GPT-6.2 Astra 仅使用未标定的 RGB 图像仍能达到 77.6%. 因此要将多少感知计算交给工具, 与模型自身的空间推理能力有关.</p>
+<h3 id="code-as-action">Code as Action
+</h3><p>PEAR 每轮给出一次末端执行器 (End Effector, EEF) 的位姿和夹爪开度变化. 如果将移动到指定位姿写成一次函数调用, 那么只包含这一次调用的 Python 代码, 就等价于原来的一步动作.</p>
+<p>但一段代码究竟包含几步动作, 可以由模型根据当前任务决定. 例如在 RoboLab-120 中, 模型用一段代码完成了将方块移到盒子上方、下放、松开夹爪和撤回机械臂这四步操作. 反过来, 如果还不能确定方块是否在夹爪中, 也可以只请求一张新的图像, 暂时不动.</p>
+<p>更重要的是, 同一段代码中的动作也不必全部执行. 移动指令会返回是否到达目标位置, 闭合夹爪后也可以检查是否夹住物体. 因此模型可以把后续动作写在条件分支中, 而无须每执行一步都重新请求模型判断.</p>
+<p>在五个 benchmark 上, 平均有 20.4% 的代码块只进行观察或验证, 49.3% 执行一次运动指令, 其余 30.3% 则连续执行两次及以上. <strong>一次模型调用对应的是一段程序, 动作的粒度由程序本身决定</strong>.</p>
+<p><img alt="PyRUA-Coder 的动作表示与训练过程 (Figure 2)" class="gallery-image" data-flex-basis="410px" data-flex-grow="171" height="900" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/p/paper-reading/rua/pyrua-coder.png" srcset="/p/paper-reading/rua/pyrua-coder_hu_df60ae07ac8e2bb3.png 800w, /p/paper-reading/rua/pyrua-coder.png 1540w" width="1540"></p>
+<h3 id="残余上下文推理-residual-contextual-reasoning-rcr">残余上下文推理 (Residual Contextual Reasoning, RCR)
+</h3><p>如果模型先写一段 CoT, 再将其翻译成代码, 很多内容实际上表达了两遍. 物体间的空间关系已经写成了坐标运算, 动作的先后关系体现在语句顺序中, 而“如果没抓住就不要抬起”也可以直接写成条件分支.</p>
+<p>但这样做其实并不保险. 仍以抓取方块为例. 假设上一次夹爪闭合时碰到了方块边缘, 方块向右滑动. 下面用一段简化的伪代码说明两种注释的区别:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 重新定位方块</span>
+</span></span><span class="line"><span class="cl"><span class="n">p</span> <span class="o">=</span> <span class="n">locate</span><span class="p">(</span><span class="n">cube</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 上次夹爪碰到了方块左缘, 方块已向右滑动, 原抓取点失效</span>
+</span></span><span class="line"><span class="cl"><span class="n">p</span> <span class="o">=</span> <span class="n">locate</span><span class="p">(</span><span class="n">cube</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>两条语句执行的操作完全相同. 第一条注释重复了函数名已经表达的含义, 第二条则解释了为什么不能继续使用上一次测得的位置. 即便保留所有历史代码, 单从两次定位调用也很难还原这一判断.</p>
+<p>RCR 借用了残差学习的想法: <strong>以代码已经表达的内容为基础, 只用行级注释补充与任务相关的剩余信息</strong>. 这里的残差指语义上的差额, 并不需要额外训练一个网络来预测动作修正量.</p>
+<p>这也使代码具备了两种不同的记忆方式. Python 会话保留变量、测量结果和定义过的函数, 供后续代码直接调用; 模型上下文则保留带注释的代码和执行反馈, 供下一轮判断之前的尝试为什么有效或无效.</p>
+<h3 id="残余上下文蒸馏-residual-context-distillation">残余上下文蒸馏 (Residual Context Distillation)
+</h3><p>怎样让模型在关闭长思考模式后, 仍然主动写出这类注释?</p>
+<p>作者用 GPT-6 Astra 在 LIBERO 和 RoboDojo 中各采集 1,024 条成功轨迹. 生成示范时, 只有教师模型能够看到指导它如何书写 RCR 的额外提示. 训练学生模型时, 则从输入中移除这段提示, 但保留教师生成的完整代码和注释.</p>
+<p>用 $h_t$ 表示当前交互历史, $g$ 表示教师独有的提示, $y_t$ 表示带注释的代码块. 这一过程可以简写为</p>
+$$
+y_t\sim\pi_{\rm teacher}(\cdot\mid h_t,g),\qquad
+\mathcal L_{\rm SFT}=-\sum_t\log\pi_\theta(y_t\mid h_t).
+$$<p>这里蒸馏的是额外提示所引导的行为. 学生模型在没有 $g$ 的情况下, 也要学会选择哪些信息值得写进代码, 而不是先生成完整的推理链再将其压缩.</p>
+<h3 id="多仿真环境联合强化学习">多仿真环境联合强化学习
+</h3><p>从 SFT 得到的策略出发, 作者在 LIBERO 的全部 40 个任务和 RoboDojo 的 21 个任务上联合训练. 后者只选取 SFT 成功率在 5%–85% 之间的任务. 原因与 PEAR 的课程学习类似: 在二值奖励下, 太难或太容易的任务都很难在同一组 rollout 中同时采到成功与失败的轨迹.</p>
+<p>这里还有一个容易忽略的问题: <strong>机器人如何知道任务已经完成了?</strong></p>
+<p>通常仿真器一旦检测到成功就会自动结束当前 episode. 这样即使策略从来不会判断任务是否完成, 也可以获得奖励. 例如方块刚落入盒中, 仿真器就终止了交互, 模型没有机会观察松开夹爪后的结果, 更不需要决定是否继续操作.</p>
+<p>作者因此隐藏了仿真器的成功信号. 即使场景已经满足成功条件, 交互也会继续, 直到模型主动调用 <code>finish</code> 或耗尽预算. 设 $C(s_T)$ 表示终止时仿真器对场景的检查结果, 则奖励可以写成</p>
+$$
+R(\tau)=\mathbf 1[a_T=\texttt{finish("success")}]\cdot\mathbf 1[C(s_T)=1].
+$$<p>这意味着过早报告成功、完成任务后没有报告, 或者继续操作又破坏了成功状态, 都无法获得奖励. 因此模型需要同时学会完成任务和确认结果.</p>
+<p>训练采用 GRPO 与前面 PEAR 中的 Score Centering. 这里采样引擎与训练引擎有数值差异, 而且同一批 rollout 用于两次参数更新, 所以采样策略与更新时的策略并不完全一致. 两个训练阶段都冻结了视觉编码器, 以减少对仿真图像的过拟合.</p>
+<p>在五个 benchmark 上, 模型报告成功时场景确实满足成功条件的比例, 从 SFT 后的 66.2% 提高到 RL 后的 74.0%. 这个指标衡量的是模型报告成功的准确性, 与所有任务中的成功率有所区别.</p>
+<h3 id="注释的作用">注释的作用
+</h3><p>作者用相同的 2,048 条轨迹训练了两个 SFT 模型, 唯一的区别是是否保留代码中的注释. 两者在训练域内的成功率仅相差约 1 个百分点, 在未见过的环境中则有明显差异:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>任务</th>
+					<th style="text-align: right">仅代码</th>
+					<th style="text-align: right">代码 + RCR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>RoboTwin 2.0</td>
+					<td style="text-align: right">42.0%</td>
+					<td style="text-align: right">48.6%</td>
+			</tr>
+			<tr>
+					<td>RoboLab-120</td>
+					<td style="text-align: right">40.4%</td>
+					<td style="text-align: right">52.5%</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>从执行轨迹中可以看到, 换用不熟悉的夹爪后, 模型有时会反复执行同一段失败的代码. 在 RoboLab-120 上, 保留注释后出现这类重复的轨迹占比从 35.8% 降至 3.3%. 相比于记录已经执行过哪些动作, 此时更有用的是保留上一次尝试失败的原因, 以便下一轮调整动作.</p>
+<p>不过, 减少调用次数并不意味着生成的 token 总数也会减少. 在两种模型都能完成的未见任务中, 加入 RCR 后调用次数减少了 10%–25%, 但每次回复长了 52%–85%, 最终每条轨迹反而多生成了 13%–66% 的 token. 因此相对于纯代码, 注释的主要收益在于帮助模型根据反馈调整策略.</p>
+<h3 id="推理效率">推理效率
+</h3><p>PyRUA-Coder 的速度优势主要来自两个方面.</p>
+<p>首先是缩短每次调用的输出. 在 LIBERO 上, PEAR 每轮平均生成 2,850 个 token, 而 PyRUA-Coder 将大部分推理直接写成可执行代码, 平均只生成 154 个 token.</p>
+<p>其次是加速代码生成本身. 相比于自由的自然语言推理, Python 中反复出现的函数名、参数格式和缩进更容易预测. 作者用机器人操作轨迹训练模型原有的多 token 预测 (MTP) 头, 使其在一次前向计算中提出多个后续 token, 再由主模型并行验证.</p>
+<p>在相同的标准验证方式下, 训练前后每步平均接受的 token 数从 3.75 提升至 5.75. 再结合以整段候选为单位进行验证的 Block Verification, 作者在单张 48 GB RTX 4090 上同时运行模型、分割和深度估计, LIBERO 中平均每轮推理耗时 0.91 s.</p>
+<p>回到开头的问题, Fast-RUA 和 PyRUA-Coder 都在减少每轮生成的内容. 前者通过示范让模型在调用工具前简短地说明意图, 后者则进一步利用程序本身的表达能力, 将需要跨轮保留的判断写在相应的代码旁边.</p>
 
 
     
@@ -771,13 +1055,25 @@ $$<p>其中 $m_{i,t}$ 只在策略生成 token 上为 1. 所有轮次的代码�
         </li>
         
         <li>
-            <span id="reference-4" name="GRPO" data-author="Shao et al., 2024">
+            <span id="reference-4" name="SpecRUA-Paper" data-author="Qian et al., 2026">
+                Qian, Y.-Y., Xie, X., Yang, Y., Hu, L., Duan, S., Zhang, H., and Zhao, P. SpecRUA: Speculative Robot-Use Agents. arXiv:2612.14929, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-5" name="PyRUA-Coder-Paper" data-author="Si et al., 2026">
+                Si, R., Lv, G., Huang, J., Wang, H., Zhang, X., Zhang, K., Ruan, F., Zhang, Y., Deng, Y., Liu, Y., et al. PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent. arXiv:2612.17172, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-6" name="GRPO" data-author="Shao et al., 2024">
                 Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.
             </span>
         </li>
         
         <li>
-            <span id="reference-5" name="DAPO" data-author="Yu et al., 2025">
+            <span id="reference-7" name="DAPO" data-author="Yu et al., 2025">
                 Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai, W., Fan, T., Liu, G., Liu, L., et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.
             </span>
         </li>
