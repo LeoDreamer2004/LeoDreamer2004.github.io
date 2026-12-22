@@ -282,6 +282,18 @@
         </a>
     </li>
     
+    <li>
+        <a href="https://arxiv.org/abs/2612.29072v1" id="related-material-6" name="PEAR-Go" target="_blank" rel="noopener noreferrer">
+            PEAR-Go: Learning to Use Robots Efficiently
+        </a>
+    </li>
+    
+    <li>
+        <a href="https://arxiv.org/abs/2612.21840v1" id="related-material-7" name="TurboRUA" target="_blank" rel="noopener noreferrer">
+            Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents
+        </a>
+    </li>
+    
 </ol>
         </div>
     </section>
@@ -349,6 +361,24 @@
         <li><a href="#多仿真环境联合强化学习">多仿真环境联合强化学习</a></li>
         <li><a href="#注释的作用">注释的作用</a></li>
         <li><a href="#推理效率">推理效率</a></li>
+      </ol>
+    </li>
+    <li><a href="#pear-go">PEAR-Go</a>
+      <ol>
+        <li><a href="#原子任务训练-atomic-task-training">原子任务训练 (Atomic-Task Training)</a></li>
+        <li><a href="#思考额度奖励-thinking-allowance-reward-tar">思考额度奖励 (Thinking Allowance Reward, TAR)</a></li>
+        <li><a href="#按动作丢弃上下文-action-aware-context-dropping-acd">按动作丢弃上下文 (Action-aware Context Dropping, ACD)</a></li>
+        <li><a href="#实验结果-1">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#turborua">TurboRUA</a>
+      <ol>
+        <li><a href="#sft-数据从哪里来">SFT 数据从哪里来</a></li>
+        <li><a href="#过程奖励-process-reward">过程奖励 (Process Reward)</a></li>
+        <li><a href="#一条轨迹中的-token-应当得到相同的优势吗">一条轨迹中的 token 应当得到相同的优势吗?</a></li>
+        <li><a href="#效率调整">效率调整</a></li>
+        <li><a href="#推理时保留哪些历史">推理时保留哪些历史</a></li>
+        <li><a href="#实验结果-2">实验结果</a></li>
       </ol>
     </li>
   </ol>
@@ -432,7 +462,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 14 分钟
+                        阅读时长: 23 分钟
                     </time>
                 
             </div>
@@ -499,6 +529,24 @@
         <li><a href="#多仿真环境联合强化学习">多仿真环境联合强化学习</a></li>
         <li><a href="#注释的作用">注释的作用</a></li>
         <li><a href="#推理效率">推理效率</a></li>
+      </ol>
+    </li>
+    <li><a href="#pear-go">PEAR-Go</a>
+      <ol>
+        <li><a href="#原子任务训练-atomic-task-training">原子任务训练 (Atomic-Task Training)</a></li>
+        <li><a href="#思考额度奖励-thinking-allowance-reward-tar">思考额度奖励 (Thinking Allowance Reward, TAR)</a></li>
+        <li><a href="#按动作丢弃上下文-action-aware-context-dropping-acd">按动作丢弃上下文 (Action-aware Context Dropping, ACD)</a></li>
+        <li><a href="#实验结果-1">实验结果</a></li>
+      </ol>
+    </li>
+    <li><a href="#turborua">TurboRUA</a>
+      <ol>
+        <li><a href="#sft-数据从哪里来">SFT 数据从哪里来</a></li>
+        <li><a href="#过程奖励-process-reward">过程奖励 (Process Reward)</a></li>
+        <li><a href="#一条轨迹中的-token-应当得到相同的优势吗">一条轨迹中的 token 应当得到相同的优势吗?</a></li>
+        <li><a href="#效率调整">效率调整</a></li>
+        <li><a href="#推理时保留哪些历史">推理时保留哪些历史</a></li>
+        <li><a href="#实验结果-2">实验结果</a></li>
       </ol>
     </li>
   </ol>
@@ -952,7 +1000,7 @@ $$<p>如果查询准备时间不超过动作执行时间, 理想情况下就能�
 <p>但一段代码究竟包含几步动作, 可以由模型根据当前任务决定. 例如在 RoboLab-120 中, 模型用一段代码完成了将方块移到盒子上方、下放、松开夹爪和撤回机械臂这四步操作. 反过来, 如果还不能确定方块是否在夹爪中, 也可以只请求一张新的图像, 暂时不动.</p>
 <p>更重要的是, 同一段代码中的动作也不必全部执行. 移动指令会返回是否到达目标位置, 闭合夹爪后也可以检查是否夹住物体. 因此模型可以把后续动作写在条件分支中, 而无须每执行一步都重新请求模型判断.</p>
 <p>在五个 benchmark 上, 平均有 20.4% 的代码块只进行观察或验证, 49.3% 执行一次运动指令, 其余 30.3% 则连续执行两次及以上. <strong>一次模型调用对应的是一段程序, 动作的粒度由程序本身决定</strong>.</p>
-<p><img alt="PyRUA-Coder 的动作表示与训练过程 (Figure 2)" class="gallery-image" data-flex-basis="410px" data-flex-grow="171" height="900" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/p/paper-reading/rua/pyrua-coder.png" srcset="/p/paper-reading/rua/pyrua-coder_hu_df60ae07ac8e2bb3.png 800w, /p/paper-reading/rua/pyrua-coder.png 1540w" width="1540"></p>
+<p><img alt="PyRUA-Coder 的动作表示与训练过程 (Figure 2)" class="gallery-image" data-flex-basis="405px" data-flex-grow="169" height="739" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.17172v1/fig_method.png" srcset="/fig_method_13873278637933536742_hu_4b748b02c9610bf6.png 800w, https://arxiv.org/html/2612.17172v1/fig_method.png 1250w" width="1250"></p>
 <h3 id="残余上下文推理-residual-contextual-reasoning-rcr">残余上下文推理 (Residual Contextual Reasoning, RCR)
 </h3><p>如果模型先写一段 CoT, 再将其翻译成代码, 很多内容实际上表达了两遍. 物体间的空间关系已经写成了坐标运算, 动作的先后关系体现在语句顺序中, 而“如果没抓住就不要抬起”也可以直接写成条件分支.</p>
 <p>但这样做其实并不保险. 仍以抓取方块为例. 假设上一次夹爪闭合时碰到了方块边缘, 方块向右滑动. 下面用一段简化的伪代码说明两种注释的区别:</p>
@@ -1024,6 +1072,194 @@ $$<p>这意味着过早报告成功、完成任务后没有报告, 或者继续�
 <p>其次是加速代码生成本身. 相比于自由的自然语言推理, Python 中反复出现的函数名、参数格式和缩进更容易预测. 作者用机器人操作轨迹训练模型原有的多 token 预测 (MTP) 头, 使其在一次前向计算中提出多个后续 token, 再由主模型并行验证.</p>
 <p>在相同的标准验证方式下, 训练前后每步平均接受的 token 数从 3.75 提升至 5.75. 再结合以整段候选为单位进行验证的 Block Verification, 作者在单张 48 GB RTX 4090 上同时运行模型、分割和深度估计, LIBERO 中平均每轮推理耗时 0.91 s.</p>
 <p>回到开头的问题, Fast-RUA 和 PyRUA-Coder 都在减少每轮生成的内容. 前者通过示范让模型在调用工具前简短地说明意图, 后者则进一步利用程序本身的表达能力, 将需要跨轮保留的判断写在相应的代码旁边.</p>
+<h2 id="pear-go">PEAR-Go
+</h2><p>前面几篇工作都借助了外部工具. 如果仍然像 PEAR 一样, 让模型直接根据图像和机械臂状态给出末端位姿, 还有哪些开销可以省去?</p>
+<p><a class="link cite-PEAR-Go">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 从 PEAR 的二值奖励出发, 指出了两个问题:</p>
+<ul>
+<li><strong>失败的轨迹没有区别</strong>. 没有碰到罐头和已经抓起罐头、但没放进篮子, 奖励都是 0. 在训练初期, 同组的 8 条轨迹很可能全部失败. 作者复现 PEAR 时, 第一步为了得到 1,024 条有效轨迹, 实际采样了 8,536 条.</li>
+<li><strong>成功的轨迹也没有区别</strong>. 同一组中, 最长的成功轨迹消耗的 token 数通常是最短的 1.6 倍, 但两者获得相同的奖励. 模型没有理由学会更简洁地推理.</li>
+</ul>
+<h3 id="原子任务训练-atomic-task-training">原子任务训练 (Atomic-Task Training)
+</h3><p>以“把罐头放进篮子”为例. 如果模型连罐头都很少抓起来, 那么无论采样多少次, 绝大多数时间都在练习抓取, 很少有机会练习放置.</p>
+<p>作者从成功示范中取出一系列中间状态, 以夹爪的开合为界, 将原任务拆成可以独立训练的原子任务.</p>
+<p><img alt="从一条示范中构造抓取和放置任务 (Figure 1)" class="gallery-image" data-flex-basis="532px" data-flex-grow="221" height="365" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.29072v1/atomic_tasks.png" srcset="/atomic_tasks_4401658972875121562_hu_e586710f6316d46a.png 800w, https://arxiv.org/html/2612.29072v1/atomic_tasks.png 810w" width="810"></p>
+<p>如图, 前两个状态对应的指令是“抓起罐头”, 可以从初始位置开始, 也可以从机械臂已经伸到一半的位置开始. 后三个状态对应的指令则是“把它放进篮子”, 此时夹爪已经夹住罐头, 区别在于是否已经抬起、是否已经移动到篮子附近.</p>
+<p>仿真器恢复到指定状态后, 模型只能看到当前观测和子任务指令, 最多交互 10 轮. <strong>示范提供的是训练的起点, 而不是模型需要模仿的动作</strong>. 即使一次完整操作都没有成功过, 模型也可以直接从抓取成功的状态开始学习放置.</p>
+<p>这样, LIBERO 的 40 个任务一共得到 12,492 个起始状态. 第一步训练中有效 rollout 的占比从 12% 提高到 40%. 之后再回到 PEAR 的课程, 先训练 Goal、Spatial 和 Object 的完整任务, 最后加入 Long. 此时模型刚开始做前三类完整任务的成功率就达到了 32.5%, 而基础模型只有约 2%.</p>
+<h3 id="思考额度奖励-thinking-allowance-reward-tar">思考额度奖励 (Thinking Allowance Reward, TAR)
+</h3><p>直接惩罚整条轨迹的长度有一个问题. 比如第一次抓取失败后, 模型多观察一次、调整夹爪再试一次, 自然会多生成一些 token. 如果只看总长度, 这几轮必要的交互也会受到惩罚.</p>
+<p>作者给<strong>每一轮推理</strong>分配一个额度. 第一轮通常需要规划整个任务, 因此额度更高. 根据基础模型成功轨迹中每轮思考长度的中位数, 取首轮 $a_1=3500$, 后续各轮 $a_t=1000$. 设第 $t$ 轮实际使用了 $\ell_t$ 个思考 token, 则超出额度的总量为</p>
+$$
+E=\sum_{t=1}^T\max(0,\ell_t-a_t).
+$$<p>只有成功轨迹的奖励会根据 $E$ 打折, 失败仍然得到 0:</p>
+$$
+r(\tau)=\frac{\mathbf 1[\tau\text{ 成功}]}{1+E/s},\qquad s=8000.
+$$<p>例如两条成功轨迹都用了 5,000 个思考 token. 第一条分三轮用了 $(3000,1000,1000)$, 奖励为 1; 第二条分两轮用了 $(3000,2000)$, 第二轮超出 1,000 个 token, 奖励为 $8/9$. 第一轮没用完的额度也不能挪到下一轮.</p>
+<p>这里还有一个与 GRPO 有关的细节. 作者先按原始的成败结果过滤掉全成功和全失败的组, 再对保留下来的组计算折扣. 如果一组只有一条成功轨迹, 将唯一的正奖励等比例缩小, 经过组内标准化后优势几乎不变. 因此 <strong>TAR 主要在同组出现多条成功轨迹时起作用</strong>. 对于成功但折扣较大、优势变成负数的轨迹, 作者将其优势截断到 0.</p>
+<p>在原子任务训练的第 32 步, 使用二值奖励时平均每条轨迹已经增长到 43.2k token, 使用 TAR 则为 14.7k, 两者的成功率相近.</p>
+<h3 id="按动作丢弃上下文-action-aware-context-dropping-acd">按动作丢弃上下文 (Action-aware Context Dropping, ACD)
+</h3><p>TAR 减少了模型要生成的内容, 但每一轮输入仍然包含此前所有的相机图像和推理. 既然夹爪的开合可以用来划分训练任务, 能否也用它来判断哪些历史信息已经不再需要?</p>
+<p><img alt="以夹爪动作为界压缩上下文" class="gallery-image" data-flex-basis="668px" data-flex-grow="278" height="291" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.29072v1/acd_method.png" srcset="/acd_method_8374675078945902877_hu_aa59a339332356b0.png 800w, https://arxiv.org/html/2612.29072v1/acd_method.png 810w" width="810"></p>
+<p>例如图中要依次把两个物体放进篮子. 抓住第二个物体后, 模型需要知道最初的计划, 也需要看到刚才的抓取过程以判断是否抓稳, 但没有必要再看一遍第一个物体是怎样被拿起来的.</p>
+<p>因此推理时完整保留首轮、最近一次夹爪动作所在轮及之后的所有轮次. 对其余轮次, 只删除图像和思考过程, 保留动作与机器人状态. 这里将夹爪开度变化至少 1 cm 视为一次夹爪动作. 训练时仍使用完整历史.</p>
+<p>和固定长度的滑动窗口相比, 这种做法还有一个好处. 滑动窗口每前进一步都可能改变历史前缀, 而两次夹爪动作之间的上下文只会向后追加, 可以继续复用 KV cache. 在原版 PEAR 上, 保留最近四轮的方案平均每轮需要重新计算 13.7k token, ACD 则只需 3.8k.</p>
+<h3 id="实验结果-1">实验结果
+</h3><p>在 LIBERO 的 2,000 次评测中, 作者重测的 PEAR 成功率为 73.4%, PEAR-Go 为 76.5%. 加入 ACD 后, PEAR-Go 每轮上下文由 18.5k 降至 10.8k token, 成功率为 76.2%.</p>
+<p>论文还报告每个动作的平均生成时间由 37.6 s 降至 6.3 s. 这里是根据单张 B200 上测得的每 token 生成时间折算的, 不包含输入处理和机械臂运动时间.</p>
+<h2 id="turborua">TurboRUA
+</h2><p>PEAR-Go 保留了 PEAR 的 27B 基础模型. <a class="link cite-TurboRUA">[<span class="material-index"></span>]
+    <span class="material-name">Unknown-material</span> 
+</a> 则尝试将模型缩小到 4B, 同时仍然由模型直接根据相机图像和机器人状态生成动作, 不额外调用定位、分割或抓取规划工具.</p>
+<h3 id="sft-数据从哪里来">SFT 数据从哪里来
+</h3><p>一个直接的办法是用 PEAR 作为教师模型, 将它成功完成任务的轨迹拿来训练 Qwen3.5-4B. 但这样做有一个问题: <strong>教师模型越不擅长的任务, 学生能得到的示范反而越少</strong>.</p>
+<p><img alt="教师、专家和学生轨迹的构造过程 (Figure 3)" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.21840v1/fig_sft.svg"></p>
+<p><strong>教师轨迹.</strong> 在 LIBERO 的 2,000 个训练初始状态中, PEAR 在 1,734 个状态下至少成功过一次. 每一轮都有完整的观测、推理过程和动作, 可以直接用于 SFT. 剩下的 266 个初始状态怎么办?</p>
+<p><strong>专家轨迹.</strong> 仿真环境本身提供了操作示范, 也可以让已有的机器人策略来完成任务. 不过这些轨迹通常由连续、细密的控制指令组成. 如果把每条指令都交给语言模型生成, 仅仅伸手去拿一个物体就需要许多轮推理.</p>
+<p>作者以夹爪开合等事件为锚点, 按子任务将连续轨迹离散化, 再放回仿真器中重放, 检查简化后的动作能否完成任务. 例如附录 Figure 12 中, 将两个摩卡壶放到炉子上的示范由 457 个控制步压缩成了 26 个策略动作.</p>
+<p>这些动作还缺少与之对应的推理过程. 已知任务 $x$、当前观测 $o_t$、交互历史 $h_t$ 和专家动作 $a_t^E$, 作者让 GPT-6.1 Sol 逐步补写推理:</p>
+$$
+z_t^A\sim q_C(\cdot\mid x,o_t,h_t,a_t^E).
+$$<p>这与教师轨迹有一个本质区别. 教师先根据观测推理, 再决定执行什么动作; 标注模型却已经知道要执行的动作, 只需要解释为什么这样做. 例如已知夹爪下一步会向左移动 2 cm, 很容易为这个动作给出解释, 但真正操作时, 模型首先要判断刚才的抓取是否偏了、偏向哪一侧, 甚至是否需要先换个角度观察.</p>
+<p><strong>学生轨迹.</strong> 为了让学生在这些困难任务上也能学到实际交互中的推理过程, 作者先用前两类轨迹训练一个中间模型:</p>
+$$
+\pi_{\rm mid}=\operatorname{SFT}(\pi_{\rm base},
+D_{\rm teacher}\cup D_{\rm expert}).
+$$<p>再让它回到教师没有解决的初始状态, 自己观察、推理和试错, 保留其中成功的轨迹作为 $D_{\rm student}$. 最后从基础模型重新出发, 混合三类数据训练正式的 SFT 模型:</p>
+$$
+\pi_{\rm SFT}=\operatorname{SFT}(\pi_{\rm base},
+D_{\rm teacher}\cup D_{\rm expert}\cup D_{\rm student}).
+$$<p>在 LIBERO-Plus 的 280 条扰动样本上, 只用教师轨迹时成功率为 62.9%, 加入专家轨迹后反而降至 60.4%, 再加入学生轨迹才提高到 66.4%. 专家轨迹补充了“这些任务可以怎样做”, 而学生轨迹保留了模型在不知道答案时怎样根据反馈作出判断的过程.</p>
+<h3 id="过程奖励-process-reward">过程奖励 (Process Reward)
+</h3><p>PEAR-Go 将长任务拆开, 让模型从中间状态开始练习. TurboRUA 则在一条轨迹中记录模型最远完成了哪一步, 即使最终失败也能获得部分奖励.</p>
+<p><img alt="过程奖励、效率调整与 token 级优势分配 (Figure 4)" class="gallery-image" data-flex-basis="648px" data-flex-grow="270" height="444" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2612.21840v1/fig_rl.png" srcset="/fig_rl_17654147064682424655_hu_9733af15b13f84e0.png 800w, https://arxiv.org/html/2612.21840v1/fig_rl.png 1200w" width="1200"></p>
+<p>作者利用语言模型和仿真器内置函数, 将任务分解成若干条有序的里程碑链 (Milestone Chain). 例如:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>里程碑</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>抓取并放置</td>
+					<td>接近 → 抓住 → 抬起 → 移至目标上方 → 放置</td>
+			</tr>
+			<tr>
+					<td>推动物体</td>
+					<td>接近 → 接触 → 推到一半 → 到达目标</td>
+			</tr>
+			<tr>
+					<td>打开抽屉</td>
+					<td>接触 → 开始移动 → 完全打开</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>每条链中的里程碑必须依次完成, 不同链之间也可能有前置条件. 例如要把物体放进一个原本关闭的抽屉, 首先要打开抽屉, 放入物体后才能开始计算关闭抽屉的进度.</p>
+<p>设任务包含的里程碑链集合为 $\mathcal K$, 第 $i$ 条轨迹在链 $c$ 上依次完成了 $m_{i,c}$ 个里程碑. 若初始状态尚未完成任何里程碑, 则</p>
+$$
+R_i=\begin{cases}
+1,&\text{任务成功},\\
+\displaystyle\frac{1}{|\mathcal K|}\sum_{c\in\mathcal K}
+\frac{m_{i,c}}{|c|},&\text{否则}.
+\end{cases}
+$$<p>例如只有一条抓取放置链时, 模型已经把物体移到目标上方, 却在下放时失手, 仍然可以得到 $4/5=0.8$ 的奖励. 如果一开始就已经完成了部分里程碑, 则只计算相对于剩余任务的新增进度.</p>
+<h3 id="一条轨迹中的-token-应当得到相同的优势吗">一条轨迹中的 token 应当得到相同的优势吗?
+</h3><p>上例中, 如果同组其他轨迹大多还没有抓住物体, 那么这条得分 0.8 的轨迹很可能获得正优势. 但如果像 PEAR 一样将它分给所有生成的 token, 导致物体掉落的最后一个动作也得到了鼓励.</p>
+<p>TurboRUA 先对同组 $G=8$ 条轨迹的奖励减去均值, 不再除以标准差:</p>
+$$
+A_i^{\rm base}=R_i-\frac1G\sum_{j=1}^G R_j.
+$$<p>然后在轨迹中标出两个位置:</p>
+<ul>
+<li>$k_i^\star$: 最后一次取得里程碑进展的那一轮中, 最后一个生成 token 的位置.</li>
+<li>$k_i^{\rm fail}$: 首次检测到重复生成、格式错误等退化行为的 token 位置. 若没有发生, 则记为 $+\infty$.</li>
+</ul>
+<p>于是同一条轨迹最多被分成三段:</p>
+$$
+A_{i,k}=\begin{cases}
+A_i^{\rm pre}, & k\le k_i^\star,\ k<k_i^{\rm fail},\\
+\min(A_i^{\rm base},0), & k_i^\star<k<k_i^{\rm fail},\\
+-1, & k\ge k_i^{\rm fail}.
+\end{cases}
+$$<p>仍以上面的轨迹为例. 假设组内平均奖励为 0.5, 暂不考虑效率调整, 则接近、抓取、抬起和移动至目标上方这几轮得到 $+0.3$. 此后下放失败且没有进一步进展, 这部分得到 0. 如果模型又开始循环输出同一段指令, 从检测到重复的位置开始, 优势为 $-1$.</p>
+<p>这里的 $k_i^{\rm fail}$ 指的是<strong>模型生成发生退化的位置</strong>, 并不是机械臂第一次操作失败的位置. 抓空之后重新观察、调整位置并最终抓住物体, 仍然可以是有效的尝试.</p>
+<h3 id="效率调整">效率调整
+</h3><p>上述前缀优势 $A_i^{\rm pre}$ 还要考虑完成相同进度所需的代价. 作者分别统计模型生成的动作数 $n^{\rm act}$ 和仿真器执行的控制步数 $n^{\rm sim}$. 这两者并不等价: 模型只需给出一次目标位姿, 底层控制器可能要运行很多步才能到达.</p>
+<p>假设三条轨迹都成功完成了同一个任务:</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>轨迹</th>
+					<th style="text-align: right">模型动作数</th>
+					<th style="text-align: right">仿真控制步数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A</td>
+					<td style="text-align: right">8</td>
+					<td style="text-align: right">100</td>
+			</tr>
+			<tr>
+					<td>B</td>
+					<td style="text-align: right">10</td>
+					<td style="text-align: right">120</td>
+			</tr>
+			<tr>
+					<td>C</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">150</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>A 在两个指标上都优于 B, 因此相对于 B 可以获得正的效率调整. C 虽然只调用了 6 次模型, 但机械臂运动的时间更长, 因此与 A 比较时视为平局.</p>
+<p>作者只在同组中比较结果相同的轨迹. 对于未完成的任务, 还要求各条链达到的里程碑都相同, 并且只统计到最后一次取得进展为止. 将两两比较的结果汇总、缩放得到 $\delta_i$, 加到基础优势上, 同时限制其幅度, 避免效率改变原有的任务进度排序.</p>
+<p>另有一个例外: 如果轨迹已经取得部分进展, 仅仅因为仿真器控制步数用尽而终止, 且没有生成错误, 则有效前缀的优势最低为 0.</p>
+<h3 id="推理时保留哪些历史">推理时保留哪些历史
+</h3><p>PEAR-Go 以最近一次夹爪开合为界丢弃旧图像. TurboRUA 则考虑到, 即使过了很多轮, 某些关键时刻的观测仍然有用.</p>
+<p>例如夹爪抓住物体后移动了十几轮, 此时物体被机械臂遮挡. 最近几帧可能都看不清抓取情况, 而刚抓住物体时的图像仍然可以提供参考. 反过来, 如果途中物体已经滑落, 再保留最初抓取成功的画面就容易误导模型.</p>
+<p>当交互历史超过 20 轮时, 作者完整保留首轮和最近 3 轮, 再从中间选出至多 4 个关键轮次 (Sink Turns). 其余轮次只保留文本形式的机器人状态和动作.</p>
+<p>关键轮次根据上一步动作引起的状态变化来确定, 包括抓住、释放、抓空、滑落和手腕大幅旋转. 其中优先为仍然有效的抓取和最近一次尚未解决的失败各保留一个位置, 剩余位置再按时间从近到远填充. 这些事件只依赖机器人自身的状态和动作, 推理时无须访问训练中用于判断里程碑的仿真器内部状态.</p>
+<h3 id="实验结果-2">实验结果
+</h3><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>模型</th>
+					<th style="text-align: right">LIBERO 成功率</th>
+					<th style="text-align: right">每个动作输出 token 数</th>
+					<th style="text-align: right">解码速度 (token/s)</th>
+					<th style="text-align: right">平均动作延迟</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>PEAR (27B)</td>
+					<td style="text-align: right">74.4%</td>
+					<td style="text-align: right">2,069</td>
+					<td style="text-align: right">70.2</td>
+					<td style="text-align: right">31.02 s</td>
+			</tr>
+			<tr>
+					<td>TurboRUA (4B, SFT)</td>
+					<td style="text-align: right">72.3%</td>
+					<td style="text-align: right">2,990</td>
+					<td style="text-align: right">281.5</td>
+					<td style="text-align: right">11.79 s</td>
+			</tr>
+			<tr>
+					<td>TurboRUA (4B, RL)</td>
+					<td style="text-align: right">74.7%</td>
+					<td style="text-align: right">2,174</td>
+					<td style="text-align: right">276.8</td>
+					<td style="text-align: right">8.62 s</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这里的延迟是在单张 RTX 5090 上, 从接收到观测到解析出可执行动作的实测时间. 表中 PEAR 的成功率引用原论文, 与前面 PEAR-Go 重测的 73.4% 略有不同.</p>
+<p>有意思的是, <strong>模型变小以后, 推理过程反而变长了</strong>. 刚做完 SFT 的 4B 模型解码速度约为 PEAR 的 4 倍, 但每个动作需要生成近 3,000 个 token, 实际只快了 2.6 倍. 在线 RL 后解码速度基本不变, 输出长度却减少了约 27%, 最终才达到 3.6 倍的加速.</p>
+<p>这也解释了两篇工作中效率奖励的区别. PEAR-Go 直接约束每轮超出额度的思考 token, 允许模型多花几轮纠正动作; TurboRUA 比较相同进度下的动作数和控制步数, 并单独惩罚重复生成. 后者没有直接给每轮思考设置额度, 但也减少了模型在失败轨迹上反复推理的开销.</p>
 
 
     
@@ -1062,13 +1298,25 @@ $$<p>这意味着过早报告成功、完成任务后没有报告, 或者继续�
         </li>
         
         <li>
-            <span id="reference-6" name="GRPO" data-author="Shao et al., 2024">
+            <span id="reference-6" name="PEAR-Go-Paper" data-author="Chen et al., 2026">
+                Chen, Z., Tan, Z., Yu, R., and Wang, X. PEAR-Go: Learning to Use Robots Efficiently. arXiv:2612.29072, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-7" name="TurboRUA-Paper" data-author="Zhang et al., 2026">
+                Zhang, D., Tang, J.-T., Wang, K., Hu, X., Wang, C., Liu, M., Xie, E., Yang, Y., and Chen, M. Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents. arXiv:2612.21840, 2026.
+            </span>
+        </li>
+        
+        <li>
+            <span id="reference-8" name="GRPO" data-author="Shao et al., 2024">
                 Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.
             </span>
         </li>
         
         <li>
-            <span id="reference-7" name="DAPO" data-author="Yu et al., 2025">
+            <span id="reference-9" name="DAPO" data-author="Yu et al., 2025">
                 Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai, W., Fan, T., Liu, G., Liu, L., et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.
             </span>
         </li>
