@@ -520,7 +520,7 @@ $$<p>外层是根据旧策略能力调整的任务分布, 内层是在任务上�
 <li><strong>检查任务质量与数据泄漏.</strong> 参考智能体执行任务, 配置或执行异常退回修复; 对能够完成 rollout 的任务, 比较奖励模型与程序 evaluator 的通过率, 按任务领域人工抽查差异较大的部分.</li>
 </ol>
 <p>系统把环境定义与运行实例分开: tool 封装版本化镜像和交互 API. 计算机环境采用 Docker 内运行 QEMU-KVM 虚拟机的结构, 以容器接入调度、以虚拟机提供系统隔离. 作者报告这支持十万以上并发沙箱的容量.</p>
-<p><img alt="可扩展 rollout 架构" class="gallery-image" data-flex-basis="440px" data-flex-grow="183" height="1536" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2601.15876v2/figs/evocua_infra.png" srcset="/evocua_infra_1499772341365788472_hu_9856ee780577d106.png 800w, /evocua_infra_1499772341365788472_hu_e567ef1647626df8.png 1600w, /evocua_infra_1499772341365788472_hu_60844c2e43c8fd60.png 2400w, https://arxiv.org/html/2601.15876v2/figs/evocua_infra.png 2816w" width="2816"></p>
+<p><img alt="可扩展 rollout 架构" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://arxiv.org/html/2601.15876v2/figs/evocua_infra.png"></p>
 <h3 id="rft">RFT
 </h3><p>Rejection Sampling Fine-Tuning (RFT) 的主体是反复尝试任务, 保留高质量成功轨迹做监督微调.</p>
 <p>采样预算不是所有任务统一分配. 论文定义预算序列 $\mathcal K=\{k_1,\ldots,k_n\}$ 与递减阈值 $\{\tau_1,\ldots,\tau_n\}$:</p>
